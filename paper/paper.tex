@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TO FILL: #1]}}
+\newcommand{\us}{\,$\mu$s}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{Replicated NoSQL Databases under YCSB:\\
+       Redis, MongoDB and Apache Cassandra on 3 and 5 Nodes}
+\author{\todo{Author}\\ \todo{Course}, \todo{Institution}}
+\date{\todo{Date}}
+
+\begin{document}
+\maketitle
+
+% Replicated version (TP2 guide: 3 and 5 nodes, 10 repetitions per workload).
+% Draft status: sections 1-4 and 7-8 are complete. Sections 5-6 hold the
+% structure, the tables to fill and hypotheses derived from the architectures,
+% which the measurements must confirm or reject. Remove every \todo before submission.
+
+\begin{abstract}
+NoSQL databases trade the generality of the relational model for scalability,
+availability and performance on specific access patterns. This paper compares
+three representative systems, one per major data model: Redis (key-value,
+in-memory), MongoDB (document-oriented) and Apache Cassandra (wide-column).
+We first contrast their data models, storage engines, distribution and
+consistency mechanisms in light of the requirements of Big Data architectures.
+We then evaluate them experimentally with the Yahoo!\ Cloud Serving Benchmark
+(YCSB) under five core workloads (A--E). Each database is deployed as a replicated
+cluster of 3 and then 5 Docker containers, with one node per container, and every
+workload is run 10 times on a freshly loaded data set. The goal is to compare the
+three systems and to measure how adding replicas affects their throughput and latency.
+\todo{one-sentence summary of the main findings, e.g.\ ``Going from 3 to 5 nodes
+barely changes Redis, whose replication is asynchronous, but increases write latency
+for MongoDB (\texttt{w=majority}) and for Cassandra (\texttt{QUORUM}).''}
+
+\medskip
+\noindent\textbf{Keywords:} NoSQL, Redis, MongoDB, Cassandra, YCSB, benchmarking, Big Data
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+
+The growth in volume, velocity and variety of data produced by web, mobile and
+IoT applications has exposed the limits of single-server relational databases
+\cite{cattell2011}. NoSQL systems emerged as a family of alternatives. They relax
+some ACID guarantees or the relational schema in exchange for horizontal
+scalability, high availability and low latency. The family is heterogeneous.
+Key-value stores, document stores and wide-column stores make different design
+choices, and those choices directly affect performance on a given workload.
+
+Choosing among them therefore requires two complementary views: a qualitative
+understanding of their architecture, and quantitative measurements under
+controlled, reproducible conditions. YCSB \cite{cooper2010} was designed for
+the second purpose. It provides a common client and a set of parameterised
+workloads that can be run unchanged against many data stores. Earlier studies
+have used it to compare document and wide-column stores \cite{abramova2013}.
+
+This paper makes three contributions:
+\begin{enumerate}
+  \item a structured, high-level comparison of Redis, MongoDB and Cassandra
+        against the attributes of Big Data architectures (Section~\ref{sec:comparison});
+  \item a reproducible benchmark setup (Docker Compose, pinned versions, scripts),
+        provided as supplementary material (Section~\ref{sec:method});
+  \item a comparative evaluation under YCSB workloads A--E on replicated clusters of
+        3 and 5 nodes, and an analysis that relates the observed differences, between
+        systems and between cluster sizes, to their replication and consistency
+        mechanisms (Sections~\ref{sec:results} and~\ref{sec:discussion}).
+\end{enumerate}
+
+%=====================================================================
+\section{Background}
+
+\subsection{Attributes of Big Data architectures}
+
+Big Data systems are commonly characterised by the ``Vs'': \emph{volume} (data sets
+too large for a single machine), \emph{velocity} (high ingestion and query rates),
+\emph{variety} (structured, semi-structured and unstructured data), plus
+\emph{veracity} and \emph{value}. In practice, a storage layer for such systems is
+judged on the following properties:
+\begin{itemize}
+  \item \textbf{Horizontal scalability}: capacity grows by adding commodity nodes,
+        which requires data partitioning (sharding).
+  \item \textbf{High availability and fault tolerance}: data is replicated, and the
+        system survives node failures without manual intervention.
+  \item \textbf{Flexible schema}: heterogeneous and evolving records can be stored.
+  \item \textbf{Tunable consistency}: per-operation trade-offs between consistency,
+        latency and availability.
+  \item \textbf{Performance}: low and predictable latency, and high throughput for the
+        dominant access pattern (read-heavy, write-heavy, scans).
+\end{itemize}
+
+\subsection{CAP, PACELC and BASE}
+
+The CAP theorem \cite{brewer2000,gilbert2002} states that a distributed
+system cannot provide consistency, availability and partition tolerance at the
+same time. Since partitions cannot be ruled out, a system must choose between
+C and A while a partition lasts. PACELC \cite{abadi2012} completes this view: when
+there is no partition (E, ``else''), the system still trades latency (L) against
+consistency (C). Many NoSQL systems follow the BASE model (Basically Available,
+Soft state, Eventual consistency) rather than ACID. Several of them, MongoDB in
+particular, have since added stronger guarantees.
+
+\subsection{Replication and data propagation}
+
+Replication keeps several copies of the data on different nodes, to tolerate failures
+and, in some designs, to serve more reads. Two choices determine its cost on the
+write path:
+\begin{itemize}
+  \item \textbf{Topology}. In \emph{single-leader} (primary--replica) replication, all
+        writes go to one node, which propagates them to the others (Redis, MongoDB).
+        In \emph{leaderless} replication, any node coordinates a request and sends it
+        to every replica (Cassandra, after Dynamo \cite{decandia2007}).
+  \item \textbf{Acknowledgement}. In \emph{asynchronous} propagation, the client gets
+        its answer before the replicas have the write: latency is low, but a failover
+        can lose acknowledged writes. In \emph{synchronous} or \emph{quorum}
+        propagation, the answer waits for $W$ replicas: the write survives failures,
+        but its latency depends on the slowest of the $W$ replicas.
+\end{itemize}
+With $N$ replicas, a majority quorum is $\lfloor N/2 \rfloor + 1$: 2 nodes out of 3,
+and 3 nodes out of 5. Adding replicas therefore makes quorum writes wait for more nodes,
+while asynchronous writes only add background work for the leader.
+
+\subsection{NoSQL data models}
+
+\begin{itemize}
+  \item \textbf{Key-value}: an opaque value is addressed by a unique key, and the only
+        primitives are get, put and delete. The model is the simplest and the fastest
+        (Redis, Riak, DynamoDB).
+  \item \textbf{Document-oriented}: values are self-describing semi-structured documents
+        (JSON/BSON) that can be queried and indexed by their fields (MongoDB, Couchbase).
+  \item \textbf{Wide-column (column-family)}: rows are identified by a partition key and
+        hold a sparse, ordered set of columns. The model descends from Bigtable
+        \cite{chang2006} (Cassandra, HBase, ScyllaDB).
+\end{itemize}
+
+%=====================================================================
+\section{High-level comparison of Redis, MongoDB and Cassandra}
+\label{sec:comparison}
+
+\subsection{Redis: in-memory key-value store}
+
+Redis is an in-memory data-structure server. Values are typed: strings, hashes,
+lists, sets, sorted sets, streams and others. The YCSB binding stores each
+record as a hash. Commands execute on a single thread, which makes each command
+atomic and avoids locking. Since version~6, optional threads handle network
+I/O. Persistence is optional and asynchronous. It relies on point-in-time RDB
+snapshots and/or an append-only file (AOF) whose fsync policy is configurable.
+Replication is asynchronous primary--replica, and failover is automated by
+Redis Sentinel. Redis Cluster partitions the key space into 16\,384 hash slots
+spread across primaries. Redis has no secondary indexes and no native range
+queries over keys. Range access must be emulated with auxiliary structures such
+as sorted sets. Note on licensing: from version~7.4, Redis moved from BSD to a
+dual RSALv2/SSPLv1 licence (2024), and an AGPLv3 option was added in Redis~8
+(2025). This change led to the Valkey fork. This study uses Redis~7.2, the last
+BSD-licensed release line.
+
+\subsection{MongoDB: document-oriented database}
+
+MongoDB stores BSON documents in collections without a fixed schema. It
+supports rich queries, secondary, compound and text indexes, and an aggregation
+pipeline. Its default storage engine since version~3.2, WiredTiger, uses
+B-trees, document-level concurrency control, block compression and an
+in-memory cache. Durability comes from a write-ahead journal. High availability
+relies on \emph{replica sets}: a single primary accepts writes, and an election
+protocol (inspired by Raft \cite{ongaro2014}) promotes a secondary when the primary fails.
+Horizontal scaling uses \emph{sharding} by range or hashed shard keys, with
+\texttt{mongos} routers and config servers. Consistency is tunable through
+\emph{write concern} and \emph{read concern}. The default write concern has been
+\texttt{majority} since version~5.0. Multi-document ACID transactions are available
+since version~4.0. With majority writes and reads, MongoDB behaves as a CP system
+in CAP terms.
+
+\subsection{Apache Cassandra: wide-column store}
+
+Cassandra \cite{lakshman2010} combines the distribution design of Dynamo
+\cite{decandia2007} with the data model and storage engine of Bigtable.
+Nodes form a peer-to-peer ring with no master. Data is placed by consistent
+hashing of the partition key (with virtual nodes), and membership is managed by
+gossip. Every node can coordinate any request. The storage engine is a
+log-structured merge tree (LSM) \cite{oneil1996}. Writes are appended to a
+commit log and to an in-memory memtable, which is periodically flushed to
+immutable SSTables and later merged by compaction. Writes are therefore
+sequential and cheap. A read may have to consult several SSTables, an effect
+mitigated by Bloom filters and caches. Consistency is tunable per request
+(\texttt{ONE}, \texttt{QUORUM}, \texttt{ALL}, \ldots) and replication is
+configurable per data centre. With low consistency levels Cassandra is an AP
+system, and choosing $R + W > RF$ gives strong consistency. Queries use CQL, a
+SQL-like language restricted to access paths that the partition and clustering
+keys can serve efficiently.
+
+\subsection{Synthesis}
+
+Table~\ref{tab:synthesis} summarises the comparison.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{High-level comparison of the three databases}
+\label{tab:synthesis}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}LLL@{}}
+\toprule
+\textbf{Criterion} & \textbf{Redis} & \textbf{MongoDB} & \textbf{Cassandra} \\
+\midrule
+Data model & Key-value (typed structures) & Document (BSON) & Wide-column (partition + clustering keys) \\
+Primary storage & RAM (optional persistence) & Disk + cache (WiredTiger, B-tree) & Disk (LSM: memtable + SSTables) \\
+Write path & In-memory + async AOF & B-tree update + journal & Commit log append + memtable \\
+Architecture & Primary--replica; Cluster (hash slots) & Replica set (single primary) + sharding & Masterless ring (peer-to-peer) \\
+Partitioning & 16\,384 hash slots & Range / hashed shard key & Consistent hashing (vnodes) \\
+Replication & Asynchronous & Primary $\rightarrow$ secondaries (oplog) & Configurable RF, multi-DC \\
+Consistency & Eventual (async replicas) & Tunable, strong by default (majority) & Tunable per request \\
+CAP (typical) & --- (AP-like with async replication) & CP & AP (tunable) \\
+Query capability & Key access, structure-specific commands & Rich queries, secondary indexes, aggregation & CQL by key; limited secondary indexes \\
+Range scans & Not native (emulated) & Native (index range) & By token range / clustering key \\
+Transactions & MULTI/EXEC (single node), Lua & Multi-document ACID & Lightweight transactions (Paxos) \\
+Typical use cases & Cache, sessions, leaderboards, queues & Content and catalogue management, general-purpose apps & Time series, IoT, write-heavy logs, multi-DC \\
+Big Data fit & Velocity (latency); volume limited by RAM & Variety (flexible schema) & Volume and velocity (linear scale-out writes) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================
+\section{Methodology}
+\label{sec:method}
+
+The experimental setup follows the TP2 experimental guide: each database runs as a
+replicated cluster of 3 containers and then 5 containers on the same host, with one
+node per container. YCSB first loads the data set, then runs the workload, and the
+data is then deleted. This cycle is repeated 10 times per workload, and we report
+the mean of the 10 repetitions.
+
+\subsection{Benchmark: YCSB}
+
+YCSB \cite{cooper2010} separates a workload generator from database-specific
+\emph{bindings}. A workload is defined by the proportions of read, update, insert,
+scan and read-modify-write operations, and by a request distribution (uniform,
+zipfian or latest). We use the five core workloads listed in Table~\ref{tab:workloads}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{YCSB core workloads used}
+\label{tab:workloads}
+\begin{tabularx}{\textwidth}{@{}lLlL@{}}
+\toprule
+\textbf{Workload} & \textbf{Mix} & \textbf{Distribution} & \textbf{Typical application} \\
+\midrule
+A --- update heavy & 50\% read / 50\% update & zipfian & Session store \\
+B --- read heavy   & 95\% read / 5\% update  & zipfian & Photo tagging \\
+C --- read only    & 100\% read              & zipfian & User profile cache \\
+D --- read latest  & 95\% read / 5\% insert  & latest  & Status updates \\
+E --- short ranges & 95\% scan / 5\% insert  & zipfian (scan length uniform 1--100) & Threaded conversations \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Replicated topologies}
+
+Table~\ref{tab:topologies} describes the two deployments of each database. In every
+deployment, each node holds a full copy of the data. Going from 3 to 5 nodes
+therefore adds replicas without adding capacity, which isolates the cost of
+replication.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Replicated topologies (one node per container)}
+\label{tab:topologies}
+\begin{tabularx}{\textwidth}{@{}p{2.2cm}LLL@{}}
+\toprule
+ & \textbf{Redis 7.2.5} & \textbf{MongoDB 7.0.14} & \textbf{Cassandra 4.1.6} \\
+\midrule
+Model & Single leader, asynchronous & Single leader (replica set), oplog & Leaderless ring \\
+3 nodes & 1 primary + 2 replicas & 1 primary + 2 secondaries & 3 nodes, RF = 3 \\
+5 nodes & 1 primary + 4 replicas & 1 primary + 4 secondaries & 5 nodes, RF = 5 \\
+Write acknowledged after & Primary only & Majority: 2 of 3, 3 of 5 (\texttt{w=majority}) & Quorum: 2 of 3, 3 of 5 (\texttt{QUORUM}) \\
+Reads served by & Primary & Primary (default read preference) & Quorum of replicas \\
+YCSB connects to & \texttt{redis1} (primary) & Replica set URI (driver finds the primary) & All nodes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The YCSB Redis binding connects to a single node. Since replicas are read-only, it
+must target the primary. As a consequence, Redis reads never use the replicas. We
+chose MongoDB \texttt{w=majority} (the default since version~5.0) and Cassandra
+\texttt{QUORUM} so that both systems acknowledge a write only once a majority of
+replicas holds it. This makes the two cluster sizes comparable. Redis has no
+equivalent in the binding: its acknowledgement does not depend on the number of
+replicas.
+
+\subsection{Experimental setup}
+
+Table~\ref{tab:config} summarises the configuration. The configuration files and
+scripts are provided as supplementary material.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Configuration per node}
+\label{tab:config}
+\begin{tabularx}{\textwidth}{@{}lLLL@{}}
+\toprule
+ & \textbf{Redis} & \textbf{MongoDB} & \textbf{Cassandra} \\
+\midrule
+Resources per node & 1 vCPU, 1.5\,GB & 1 vCPU, 1.5\,GB & 1.5 vCPU, 2.5\,GB \\
+YCSB binding & \texttt{redis} (Jedis) & \texttt{mongodb} (Java driver 5.1) & \texttt{cassandra-cql} (DataStax driver 3.0) \\
+Memory & \texttt{maxmemory 1gb}, noeviction & WiredTiger cache 0.5\,GB & JVM heap 1\,GB \\
+Durability & AOF, fsync every second & Journal, commit every 100\,ms & Commit log, periodic (10\,s) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The YCSB client runs in its own container (2~vCPU, 2\,GB) on the same Docker
+network. Host: \todo{CPU, RAM, disk type, OS, Docker version, memory allocated to Docker}.
+
+\paragraph{Workload parameters.} 100\,000 records of 10~fields $\times$ 100~bytes,
+100\,000 operations per run (20\,000 for workload~E, whose scans read up to 100 records
+each) and 16 client threads. No target throughput is set, so each cluster runs at its
+maximum sustainable rate.
+
+\paragraph{Procedure.} For each database and each cluster size:
+\begin{enumerate}
+  \item start the cluster: Redis replicas attach to the primary, the MongoDB replica set
+        is initiated, and Cassandra nodes bootstrap one after the other and then create
+        the keyspace with RF equal to the number of nodes;
+  \item check connectivity and replication: cluster status, then a write on one node read
+        back from every other node (guide step~2; output in the appendix);
+  \item for each workload, 10 times: delete the data, load 100\,000 records, run the
+        workload, delete the data;
+  \item stop the cluster and remove its volumes before deploying the next one.
+\end{enumerate}
+
+\paragraph{Metrics.} Overall throughput (ops/s), and average, 95th and 99th percentile
+latency per operation type, measured by YCSB with HDR histograms. We report the mean
+and standard deviation over the 10 repetitions, and the relative change between 3 and
+5 nodes.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+
+% TO FILL: values from results/summary.csv (mean +/- stdev) and
+% results/replication_impact.csv (3 vs 5 nodes, %).
+
+\subsection{Load phase}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Load phase: mean throughput (ops/s) and INSERT latency ($\mu$s)}
+\label{tab:load}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Redis}} & \multicolumn{2}{c}{\textbf{MongoDB}} & \multicolumn{2}{c}{\textbf{Cassandra}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & 3 & 5 & 3 & 5 & 3 & 5 \\
+\midrule
+Throughput & & & & & & \\
+INSERT avg & & & & & & \\
+INSERT p99 & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Throughput per workload}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Mean throughput (ops/s) $\pm$ standard deviation over 10 repetitions}
+\label{tab:throughput}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Redis}} & \multicolumn{2}{c}{\textbf{MongoDB}} & \multicolumn{2}{c}{\textbf{Cassandra}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Workload} & 3 & 5 & 3 & 5 & 3 & 5 \\
+\midrule
+A & & & & & & \\
+B & & & & & & \\
+C & & & & & & \\
+D & & & & & & \\
+E & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox[c][4cm][c]{0.85\textwidth}{\centering \todo{grouped bars: workloads on the
+x-axis, 6 bars (3 databases $\times$ 2 cluster sizes), error bars = standard deviation}}}
+% \includegraphics[width=0.85\textwidth]{figures/throughput.pdf}
+\caption{Mean throughput per workload, database and cluster size}
+\label{fig:throughput}
+\end{figure}
+
+\subsection{Latency per operation}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Mean average latency ($\mu$s) per operation; p99 in the appendix}
+\label{tab:latency}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Redis}} & \multicolumn{2}{c}{\textbf{MongoDB}} & \multicolumn{2}{c}{\textbf{Cassandra}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+\textbf{Workload} & \textbf{Op} & 3 & 5 & 3 & 5 & 3 & 5 \\
+\midrule
+A & READ   & & & & & & \\
+A & UPDATE & & & & & & \\
+B & READ   & & & & & & \\
+B & UPDATE & & & & & & \\
+C & READ   & & & & & & \\
+D & READ   & & & & & & \\
+D & INSERT & & & & & & \\
+E & SCAN   & & & & & & \\
+E & INSERT & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Impact of replication: 3 nodes vs 5 nodes}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Relative change from 3 to 5 nodes (\%, from \texttt{replication\_impact.csv})}
+\label{tab:impact}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Redis}} & \multicolumn{3}{c}{\textbf{MongoDB}} & \multicolumn{3}{c}{\textbf{Cassandra}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+\textbf{Workload} & Thr. & Avg & p99 & Thr. & Avg & p99 & Thr. & Avg & p99 \\
+\midrule
+A & & & & & & & & & \\
+B & & & & & & & & & \\
+C & & & & & & & & & \\
+D & & & & & & & & & \\
+E & & & & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Run-to-run variability}
+
+\todo{standard deviation over the 10 repetitions; is the difference between 3 and 5 nodes
+larger than the standard deviation? Mention outlier runs and their cause (Cassandra
+compaction, JVM GC, replica catch-up, election).}
+
+%=====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+% Confirm or reject each hypothesis against the measured values, and explain every deviation.
+
+\subsection{Comparison between databases}
+
+\paragraph{H1 --- Point operations (A, B, C): Redis should lead.} Every Redis operation is
+served from memory by the primary. Its latency should be dominated by the network round
+trip, and its throughput should be the highest at both cluster sizes.
+
+\paragraph{H2 --- Writes cost more for MongoDB and Cassandra than in a single-node setup.}
+With \texttt{w=majority} and \texttt{QUORUM}, each update or insert waits for at least one
+other node. Writes should therefore have a higher latency than reads in workload~A,
+whereas for Redis the two should be close.
+
+\paragraph{H3 --- Short ranges (E): the data model matters most.} MongoDB serves a scan as a
+range traversal of the \texttt{\_id} index. Cassandra scans by token range at QUORUM, so
+each page needs answers from several replicas. The Redis binding emulates a scan with a
+\texttt{ZRANGEBYSCORE}, then one \texttt{HGETALL} round trip per key (up to 100). Redis
+should lose its advantage on workload~E.
+
+\subsection{Impact of adding replicas}
+
+\paragraph{R1 --- Redis: almost no impact.} Replication is asynchronous, so the client never
+waits for replicas. The primary only streams one more replication flow per replica.
+Throughput and latency should change little between 3 and 5 nodes, except perhaps a
+slight increase in CPU on the primary during the load phase.
+
+\paragraph{R2 --- MongoDB: higher write latency, unchanged reads.} The majority grows from
+2 to 3 members, so every write waits for one more secondary to apply the oplog entry.
+UPDATE and INSERT latency should increase, especially at p99. Reads go to the primary and
+should not change, so workload~C should be stable and workload~A should degrade the most.
+
+\paragraph{R3 --- Cassandra: both reads and writes slow down.} With RF equal to the number of
+nodes and QUORUM on both sides, every read and every write needs 2 answers out of 3, then
+3 out of 5. The coordinator also sends writes to all 5 replicas. Every workload, including
+the read-only workload~C, should therefore lose throughput at 5 nodes.
+
+\paragraph{R4 --- Host contention amplifies the effect.} All nodes share one host. Five nodes
+use more CPU, memory and disk bandwidth than three, and that cost adds to the protocol cost
+in R2 and R3. In a real deployment with one machine per node, the difference would be smaller.
+
+\subsection{Big Data perspective}
+
+Replication serves availability, not capacity. With full replication, as here, 5 nodes
+store 5 copies of the same data. Cassandra gains capacity only when RF is smaller than the
+number of nodes, and MongoDB and Redis only through sharding (Redis Cluster). The results
+illustrate the PACELC trade-off \cite{abadi2012}: when there is no partition, stronger
+acknowledgement (majority, quorum) buys durability at the cost of latency, and that cost
+grows with the number of replicas. Redis' asynchronous replication stays fast but can lose
+acknowledged writes on failover.
+
+\todo{one paragraph per database linking the measured values to H1--H3 and R1--R4.}
+
+%=====================================================================
+\section{Threats to validity}
+\label{sec:threats}
+
+\begin{itemize}
+  \item \textbf{Single host.} All nodes share the host's CPU, memory and disk. Replicas do
+        not fail independently, and network latency between nodes is unrealistically low.
+  \item \textbf{Per-node resources.} The 5-node cluster consumes more resources in total
+        than the 3-node cluster. Contention on the host may explain part of the difference.
+  \item \textbf{Asymmetric acknowledgement.} Redis acknowledges writes on the primary alone,
+        whereas MongoDB and Cassandra wait for a majority. Comparing their absolute write
+        latencies mixes engine cost and replication cost. Running with \texttt{MONGO\_W=1}
+        and \texttt{CASS\_CL=ONE} would isolate the engine cost.
+  \item \textbf{Reads on the primary.} The Redis binding and MongoDB's default read
+        preference never read from replicas, so the experiment does not measure read
+        scaling.
+  \item \textbf{Data set size.} 100\,000 records (about 100\,MB) fit in memory on every node.
+  \item \textbf{Binding implementations.} The emulated Redis scan and the older Cassandra
+        driver (3.0) are binding artefacts, not intrinsic limits of the databases.
+  \item \textbf{Short runs.} Runs of 100\,000 operations last a few seconds to a few tens of
+        seconds. The 10 repetitions reduce the noise, but JVM warm-up and compaction may
+        still affect the first runs of each workload.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}
+
+We compared a key-value store (Redis), a document store (MongoDB) and a wide-column store
+(Cassandra), first qualitatively, then experimentally with YCSB workloads A--E on
+replicated clusters of 3 and 5 nodes, repeating each workload 10 times.
+\todo{3--4 sentences: ranking per workload, and the effect of going from 3 to 5 nodes for
+each database, explained by its replication and acknowledgement model.}
+Future work should place each node on its own machine, compare acknowledgement levels
+(\texttt{w=1} vs \texttt{majority}, \texttt{ONE} vs \texttt{QUORUM}), read from replicas,
+and measure behaviour during a node failure.
+
+%=====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{abadi2012} D.~Abadi. Consistency tradeoffs in modern distributed database
+  system design: CAP is only part of the story. \emph{IEEE Computer}, 45(2):37--42, 2012.
+
+\bibitem{abramova2013} V.~Abramova and J.~Bernardino. NoSQL databases: MongoDB vs
+  Cassandra. In \emph{Proc.\ C3S2E '13}, ACM, 2013.
+
+\bibitem{brewer2000} E.~Brewer. Towards robust distributed systems. Keynote,
+  \emph{ACM PODC}, 2000.
+
+\bibitem{cattell2011} R.~Cattell. Scalable SQL and NoSQL data stores.
+  \emph{ACM SIGMOD Record}, 39(4):12--27, 2011.
+
+\bibitem{chang2006} F.~Chang et al. Bigtable: A distributed storage system for
+  structured data. In \emph{Proc.\ OSDI}, 2006.
+
+\bibitem{cooper2010} B.~F.~Cooper, A.~Silberstein, E.~Tam, R.~Ramakrishnan and
+  R.~Sears. Benchmarking cloud serving systems with YCSB. In \emph{Proc.\ ACM SoCC},
+  pages 143--154, 2010.
+
+\bibitem{decandia2007} G.~DeCandia et al. Dynamo: Amazon's highly available key-value
+  store. In \emph{Proc.\ ACM SOSP}, 2007.
+
+\bibitem{gilbert2002} S.~Gilbert and N.~Lynch. Brewer's conjecture and the feasibility
+  of consistent, available, partition-tolerant web services. \emph{ACM SIGACT News},
+  33(2), 2002.
+
+\bibitem{lakshman2010} A.~Lakshman and P.~Malik. Cassandra: A decentralized structured
+  storage system. \emph{ACM SIGOPS Operating Systems Review}, 44(2):35--40, 2010.
+
+\bibitem{oneil1996} P.~O'Neil, E.~Cheng, D.~Gawlick and E.~O'Neil. The log-structured
+  merge-tree (LSM-tree). \emph{Acta Informatica}, 33(4):351--385, 1996.
+
+\bibitem{ongaro2014} D.~Ongaro and J.~Ousterhout. In search of an understandable
+  consensus algorithm. In \emph{Proc.\ USENIX ATC}, 2014.
+
+\bibitem{cassandradoc} Apache Cassandra documentation.
+  \url{https://cassandra.apache.org/doc/latest/}
+
+\bibitem{mongodoc} MongoDB manual --- Replication.
+  \url{https://www.mongodb.com/docs/manual/replication/}
+
+\bibitem{redisdoc} Redis documentation --- Replication.
+  \url{https://redis.io/docs/latest/operate/oss_and_stack/management/replication/}
+
+\bibitem{ycsbwiki} YCSB Core Workloads.
+  \url{https://github.com/brianfrankcooper/YCSB/wiki/Core-Workloads}
+
+\end{thebibliography}
+
+\end{document}

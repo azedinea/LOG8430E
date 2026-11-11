@@ -1,0 +1,422 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TO FILL: #1]}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  backgroundcolor=\color{gray!8},
+  commentstyle=\color{gray},
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},
+}
+
+\title{Appendix\\YCSB Experiments on Replicated Redis, MongoDB and Apache Cassandra\\
+       (3 and 5 nodes)}
+\author{\todo{Author}}
+\date{\todo{Date}}
+
+\begin{document}
+\maketitle
+
+\noindent Items marked \todo{\ldots} must be completed after the experiments
+(copy from \texttt{results/<db>-<n>/commands.txt}, \texttt{connectivity.txt},
+\texttt{*.log} and \texttt{results/raw\_results.csv}).
+
+%=====================================================================
+\section{Experimental environment}
+
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Host CPU / RAM / disk & \todo{e.g.\ 8 vCPU, 32\,GB, NVMe SSD} \\
+Memory allocated to Docker & \todo{} \\
+OS & \todo{} \\
+Docker / Compose & \todo{see \texttt{results/<db>-<n>/environment.txt}} \\
+YCSB & built from source, commit \texttt{ae02b31fa7784b3892f121c06638aa0cd972fa06}, JDK 11 \\
+Redis & 7.2.5; \texttt{redis1} primary + 2 or 4 asynchronous replicas; 1 vCPU / 1.5\,GB per node \\
+MongoDB & 7.0.14; replica set \texttt{rs0} of 3 or 5 members; \texttt{w=majority}; 1 vCPU / 1.5\,GB per node \\
+Cassandra & 4.1.6; ring of 3 or 5 nodes; RF = number of nodes; \texttt{QUORUM}; 1.5 vCPU / 2.5\,GB per node \\
+YCSB client & 2 vCPU / 2\,GB, same Docker network \\
+Data set & 100\,000 records $\times$ 10 fields $\times$ 100 bytes \\
+Operations & 100\,000 per run (E: 20\,000), 16 threads \\
+Repetitions & 10 per workload: delete $\rightarrow$ load $\rightarrow$ run $\rightarrow$ delete \\
+\bottomrule
+\end{tabularx}
+
+%=====================================================================
+\section{Exact command lines}
+
+Every command is run from the \texttt{config/} folder. The full campaign is run by
+\texttt{./scripts/run-everything.sh 10 16}. That script calls
+\texttt{./scripts/run-all.sh <db> <n> 10 16} for each database and each cluster size,
+and stops every other stack first. The commands below are those built by
+\texttt{run-all.sh} with its default options. The log
+\texttt{results/<db>-<n>/commands.txt} records each one exactly as it was run.
+\texttt{common.properties} is loaded after the workload file, so its values
+(\texttt{recordcount}, \texttt{operationcount}, \texttt{fieldcount}, \ldots) take
+precedence.
+
+\subsection{Redis}
+
+\subsubsection*{Redis --- 3 nodes}
+
+\begin{lstlisting}[language=bash]
+# 1. Start the cluster
+docker compose -f docker-compose-redis-3.yml up -d --wait --wait-timeout 900 redis1 redis2 redis3
+# 2. Connectivity and replication check
+./scripts/check-cluster.sh redis 3
+# 3. Reset (run before each load and after each run)
+printf 'FLUSHALL\nWAIT 2 10000\n' | docker compose -f docker-compose-redis-3.yml exec -T redis1 redis-cli
+# 4. Load and run, repeated 10 times per workload
+# Workload A
+docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloada -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloada -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+# Workload B
+docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadb -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadb -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+# Workload C
+docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+# Workload D
+docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadd -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadd -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+# Workload E
+docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000
+# 5. Stop the cluster and remove its volumes
+docker compose -f docker-compose-redis-3.yml --profile client down -v --remove-orphans
+\end{lstlisting}
+
+\subsubsection*{Redis --- 5 nodes}
+
+\begin{lstlisting}[language=bash]
+# 1. Start the cluster
+docker compose -f docker-compose-redis-5.yml up -d --wait --wait-timeout 900 redis1 redis2 redis3 redis4 redis5
+# 2. Connectivity and replication check
+./scripts/check-cluster.sh redis 5
+# 3. Reset (run before each load and after each run)
+printf 'FLUSHALL\nWAIT 4 10000\n' | docker compose -f docker-compose-redis-5.yml exec -T redis1 redis-cli
+# 4. Load and run, repeated 10 times per workload
+# Workload A
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloada -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloada -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+# Workload B
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadb -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadb -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+# Workload C
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+# Workload D
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadd -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadd -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+# Workload E
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000
+# 5. Stop the cluster and remove its volumes
+docker compose -f docker-compose-redis-5.yml --profile client down -v --remove-orphans
+\end{lstlisting}
+
+\subsection{MongoDB}
+
+\subsubsection*{MongoDB --- 3 nodes}
+
+\begin{lstlisting}[language=bash]
+# 1. Start the cluster
+docker compose -f docker-compose-mongodb-3.yml up -d --wait --wait-timeout 900 mongo1 mongo2 mongo3
+docker compose -f docker-compose-mongodb-3.yml run --rm --no-deps mongo-init
+# 2. Connectivity and replication check
+./scripts/check-cluster.sh mongodb 3
+# 3. Reset (run before each load and after each run)
+docker compose -f docker-compose-mongodb-3.yml exec -T mongo1 mongosh --quiet "mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0" --eval 'db.dropDatabase({w: "majority"})'
+# 4. Load and run, repeated 10 times per workload
+# Workload A
+docker compose -f docker-compose-mongodb-3.yml run --rm --no-deps -T ycsb load mongodb -s -P workloads/workloada -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+docker compose -f docker-compose-mongodb-3.yml run --rm --no-deps -T ycsb run mongodb -s -P workloads/workloada -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+# Workload B
+docker compose -f docker-compose-mongodb-3.yml run --rm --no-deps -T ycsb load mongodb -s -P workloads/workloadb -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+docker compose -f docker-compose-mongodb-3.yml run --rm --no-deps -T ycsb run mongodb -s -P workloads/workloadb -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+# Workload C
+docker compose -f docker-compose-mongodb-3.yml run --rm --no-deps -T ycsb load mongodb -s -P workloads/workloadc -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+docker compose -f docker-compose-mongodb-3.yml run --rm --no-deps -T ycsb run mongodb -s -P workloads/workloadc -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+# Workload D
+docker compose -f docker-compose-mongodb-3.yml run --rm --no-deps -T ycsb load mongodb -s -P workloads/workloadd -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+docker compose -f docker-compose-mongodb-3.yml run --rm --no-deps -T ycsb run mongodb -s -P workloads/workloadd -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+# Workload E
+docker compose -f docker-compose-mongodb-3.yml run --rm --no-deps -T ycsb load mongodb -s -P workloads/workloade -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+docker compose -f docker-compose-mongodb-3.yml run --rm --no-deps -T ycsb run mongodb -s -P workloads/workloade -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32" -p operationcount=20000
+# 5. Stop the cluster and remove its volumes
+docker compose -f docker-compose-mongodb-3.yml --profile client down -v --remove-orphans
+\end{lstlisting}
+
+\subsubsection*{MongoDB --- 5 nodes}
+
+\begin{lstlisting}[language=bash]
+# 1. Start the cluster
+docker compose -f docker-compose-mongodb-5.yml up -d --wait --wait-timeout 900 mongo1 mongo2 mongo3 mongo4 mongo5
+docker compose -f docker-compose-mongodb-5.yml run --rm --no-deps mongo-init
+# 2. Connectivity and replication check
+./scripts/check-cluster.sh mongodb 5
+# 3. Reset (run before each load and after each run)
+docker compose -f docker-compose-mongodb-5.yml exec -T mongo1 mongosh --quiet "mongodb://mongo1:27017,mongo2:27017,mongo3:27017,mongo4:27017,mongo5:27017/ycsb?replicaSet=rs0" --eval 'db.dropDatabase({w: "majority"})'
+# 4. Load and run, repeated 10 times per workload
+# Workload A
+docker compose -f docker-compose-mongodb-5.yml run --rm --no-deps -T ycsb load mongodb -s -P workloads/workloada -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017,mongo4:27017,mongo5:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+docker compose -f docker-compose-mongodb-5.yml run --rm --no-deps -T ycsb run mongodb -s -P workloads/workloada -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017,mongo4:27017,mongo5:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+# Workload B
+docker compose -f docker-compose-mongodb-5.yml run --rm --no-deps -T ycsb load mongodb -s -P workloads/workloadb -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017,mongo4:27017,mongo5:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+docker compose -f docker-compose-mongodb-5.yml run --rm --no-deps -T ycsb run mongodb -s -P workloads/workloadb -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017,mongo4:27017,mongo5:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+# Workload C
+docker compose -f docker-compose-mongodb-5.yml run --rm --no-deps -T ycsb load mongodb -s -P workloads/workloadc -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017,mongo4:27017,mongo5:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+docker compose -f docker-compose-mongodb-5.yml run --rm --no-deps -T ycsb run mongodb -s -P workloads/workloadc -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017,mongo4:27017,mongo5:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+# Workload D
+docker compose -f docker-compose-mongodb-5.yml run --rm --no-deps -T ycsb load mongodb -s -P workloads/workloadd -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017,mongo4:27017,mongo5:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+docker compose -f docker-compose-mongodb-5.yml run --rm --no-deps -T ycsb run mongodb -s -P workloads/workloadd -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017,mongo4:27017,mongo5:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+# Workload E
+docker compose -f docker-compose-mongodb-5.yml run --rm --no-deps -T ycsb load mongodb -s -P workloads/workloade -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017,mongo4:27017,mongo5:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32"
+docker compose -f docker-compose-mongodb-5.yml run --rm --no-deps -T ycsb run mongodb -s -P workloads/workloade -P /config/common.properties -threads 16 -p "mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017,mongo4:27017,mongo5:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32" -p operationcount=20000
+# 5. Stop the cluster and remove its volumes
+docker compose -f docker-compose-mongodb-5.yml --profile client down -v --remove-orphans
+\end{lstlisting}
+
+\subsection{Apache Cassandra}
+
+\subsubsection*{Apache Cassandra --- 3 nodes}
+
+\begin{lstlisting}[language=bash]
+# 1. Start the cluster
+docker compose -f docker-compose-cassandra-3.yml up -d --wait --wait-timeout 900 cassandra1 cassandra2 cassandra3
+docker compose -f docker-compose-cassandra-3.yml run --rm --no-deps cassandra-init
+# 2. Connectivity and replication check
+./scripts/check-cluster.sh cassandra 3
+# 3. Reset (run before each load and after each run)
+docker compose -f docker-compose-cassandra-3.yml exec -T cassandra1 cqlsh -e 'TRUNCATE ycsb.usertable;'
+docker compose -f docker-compose-cassandra-3.yml exec -T cassandra1 nodetool clearsnapshot --all
+docker compose -f docker-compose-cassandra-3.yml exec -T cassandra2 nodetool clearsnapshot --all
+docker compose -f docker-compose-cassandra-3.yml exec -T cassandra3 nodetool clearsnapshot --all
+# 4. Load and run, repeated 10 times per workload
+# Workload A
+docker compose -f docker-compose-cassandra-3.yml run --rm --no-deps -T ycsb load cassandra-cql -s -P workloads/workloada -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+docker compose -f docker-compose-cassandra-3.yml run --rm --no-deps -T ycsb run cassandra-cql -s -P workloads/workloada -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+# Workload B
+docker compose -f docker-compose-cassandra-3.yml run --rm --no-deps -T ycsb load cassandra-cql -s -P workloads/workloadb -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+docker compose -f docker-compose-cassandra-3.yml run --rm --no-deps -T ycsb run cassandra-cql -s -P workloads/workloadb -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+# Workload C
+docker compose -f docker-compose-cassandra-3.yml run --rm --no-deps -T ycsb load cassandra-cql -s -P workloads/workloadc -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+docker compose -f docker-compose-cassandra-3.yml run --rm --no-deps -T ycsb run cassandra-cql -s -P workloads/workloadc -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+# Workload D
+docker compose -f docker-compose-cassandra-3.yml run --rm --no-deps -T ycsb load cassandra-cql -s -P workloads/workloadd -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+docker compose -f docker-compose-cassandra-3.yml run --rm --no-deps -T ycsb run cassandra-cql -s -P workloads/workloadd -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+# Workload E
+docker compose -f docker-compose-cassandra-3.yml run --rm --no-deps -T ycsb load cassandra-cql -s -P workloads/workloade -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+docker compose -f docker-compose-cassandra-3.yml run --rm --no-deps -T ycsb run cassandra-cql -s -P workloads/workloade -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM -p operationcount=20000
+# 5. Stop the cluster and remove its volumes
+docker compose -f docker-compose-cassandra-3.yml --profile client down -v --remove-orphans
+\end{lstlisting}
+
+\subsubsection*{Apache Cassandra --- 5 nodes}
+
+\begin{lstlisting}[language=bash]
+# 1. Start the cluster
+docker compose -f docker-compose-cassandra-5.yml up -d --wait --wait-timeout 900 cassandra1 cassandra2 cassandra3 cassandra4 cassandra5
+docker compose -f docker-compose-cassandra-5.yml run --rm --no-deps cassandra-init
+# 2. Connectivity and replication check
+./scripts/check-cluster.sh cassandra 5
+# 3. Reset (run before each load and after each run)
+docker compose -f docker-compose-cassandra-5.yml exec -T cassandra1 cqlsh -e 'TRUNCATE ycsb.usertable;'
+docker compose -f docker-compose-cassandra-5.yml exec -T cassandra1 nodetool clearsnapshot --all
+docker compose -f docker-compose-cassandra-5.yml exec -T cassandra2 nodetool clearsnapshot --all
+docker compose -f docker-compose-cassandra-5.yml exec -T cassandra3 nodetool clearsnapshot --all
+docker compose -f docker-compose-cassandra-5.yml exec -T cassandra4 nodetool clearsnapshot --all
+docker compose -f docker-compose-cassandra-5.yml exec -T cassandra5 nodetool clearsnapshot --all
+# 4. Load and run, repeated 10 times per workload
+# Workload A
+docker compose -f docker-compose-cassandra-5.yml run --rm --no-deps -T ycsb load cassandra-cql -s -P workloads/workloada -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+docker compose -f docker-compose-cassandra-5.yml run --rm --no-deps -T ycsb run cassandra-cql -s -P workloads/workloada -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+# Workload B
+docker compose -f docker-compose-cassandra-5.yml run --rm --no-deps -T ycsb load cassandra-cql -s -P workloads/workloadb -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+docker compose -f docker-compose-cassandra-5.yml run --rm --no-deps -T ycsb run cassandra-cql -s -P workloads/workloadb -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+# Workload C
+docker compose -f docker-compose-cassandra-5.yml run --rm --no-deps -T ycsb load cassandra-cql -s -P workloads/workloadc -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+docker compose -f docker-compose-cassandra-5.yml run --rm --no-deps -T ycsb run cassandra-cql -s -P workloads/workloadc -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+# Workload D
+docker compose -f docker-compose-cassandra-5.yml run --rm --no-deps -T ycsb load cassandra-cql -s -P workloads/workloadd -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+docker compose -f docker-compose-cassandra-5.yml run --rm --no-deps -T ycsb run cassandra-cql -s -P workloads/workloadd -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+# Workload E
+docker compose -f docker-compose-cassandra-5.yml run --rm --no-deps -T ycsb load cassandra-cql -s -P workloads/workloade -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM
+docker compose -f docker-compose-cassandra-5.yml run --rm --no-deps -T ycsb run cassandra-cql -s -P workloads/workloade -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM -p operationcount=20000
+# 5. Stop the cluster and remove its volumes
+docker compose -f docker-compose-cassandra-5.yml --profile client down -v --remove-orphans
+\end{lstlisting}
+
+
+%=====================================================================
+\section{Connectivity and replication checks}
+
+Output of \texttt{scripts/check-cluster.sh} (TP2 guide, step~2), saved in
+\texttt{results/<db>-<n>/connectivity.txt}. Paste one per database and cluster size.
+Each check shows the cluster status, then a write on one node read back from every other node.
+
+\subsection{Redis --- 3 nodes}
+\begin{lstlisting}
+[TO FILL] results/redis-3/connectivity.txt
+Expected: role:master, connected_slaves:2, then "redis2: GET tp2:check -> ok", "redis3: ... -> ok",
+and "CHECK OK: redis cluster with 3 nodes is replicated and reachable"
+\end{lstlisting}
+
+\subsection{Redis --- 5 nodes}
+\begin{lstlisting}
+[TO FILL] results/redis-5/connectivity.txt
+\end{lstlisting}
+
+\subsection{MongoDB --- 3 nodes}
+\begin{lstlisting}
+[TO FILL] results/mongodb-3/connectivity.txt
+Expected: mongo1:27017 PRIMARY, mongo2:27017 SECONDARY, mongo3:27017 SECONDARY,
+then "mongo2: findOne -> ok", "mongo3: findOne -> ok"
+\end{lstlisting}
+
+\subsection{MongoDB --- 5 nodes}
+\begin{lstlisting}
+[TO FILL] results/mongodb-5/connectivity.txt
+\end{lstlisting}
+
+\subsection{Cassandra --- 3 nodes}
+\begin{lstlisting}
+[TO FILL] results/cassandra-3/connectivity.txt
+Expected: nodetool status with 3 lines "UN ...", keyspace ycsb with 'dc1': '3',
+then "cassandra1: ok" ... "cassandra3: ok"
+\end{lstlisting}
+
+\subsection{Cassandra --- 5 nodes}
+\begin{lstlisting}
+[TO FILL] results/cassandra-5/connectivity.txt
+\end{lstlisting}
+
+%=====================================================================
+\section{Terminal log excerpts (one complete successful run per database)}
+
+For each database, paste one complete run here: the command, a few status lines from
+\texttt{.log} and the complete \texttt{.txt}. Workload~A, repetition~1, on 3 nodes is a
+good choice. A screenshot of the terminal is also accepted; see the commented
+\verb|\includegraphics| lines.
+
+\subsection{Redis --- \texttt{redis-3/run\_workloada\_r01}}
+\begin{lstlisting}
+[TO FILL] paste the command, then results/redis-3/run_workloada_r01.log (first and last lines),
+then the full results/redis-3/run_workloada_r01.txt
+Expected shape:
+2026-.. 10 sec: 81234 operations; 8123.4 current ops/sec; [READ: Count=..., Max=..., Min=..., Avg=..., 90=..., 99=...] [UPDATE: ...]
+...
+[OVERALL], RunTime(ms), ...
+[OVERALL], Throughput(ops/sec), ...
+[READ], Operations, ...
+[READ], AverageLatency(us), ...
+[READ], 95thPercentileLatency(us), ...
+[READ], 99thPercentileLatency(us), ...
+[READ], Return=OK, ...
+[UPDATE], ...
+\end{lstlisting}
+% \includegraphics[width=\textwidth]{screenshots/redis-3-run-a.png}
+
+\subsection{MongoDB --- \texttt{mongodb-3/run\_workloada\_r01}}
+\begin{lstlisting}
+[TO FILL]
+\end{lstlisting}
+% \includegraphics[width=\textwidth]{screenshots/mongodb-3-run-a.png}
+
+\subsection{Cassandra --- \texttt{cassandra-3/run\_workloada\_r01}}
+\begin{lstlisting}
+[TO FILL]
+\end{lstlisting}
+% \includegraphics[width=\textwidth]{screenshots/cassandra-3-run-a.png}
+
+%=====================================================================
+\section{Raw values before aggregation}
+
+Source: \texttt{results/raw\_results.csv} (generated by \texttt{scripts/parse-results.py}).
+Throughput is in ops/s and latencies are in $\mu$s. One row per run and per operation
+type, for 3 databases $\times$ 2 cluster sizes $\times$ 5 workloads $\times$ 10
+repetitions. Given its size, the full table is best attached as the CSV file and
+summarised here per database.
+
+\subsection{Throughput per run (run phase)}
+
+\begin{longtable}{@{}lrlrrrrrrrrrr@{}}
+\toprule
+\textbf{DB} & \textbf{N} & \textbf{WL} & \textbf{r01} & \textbf{r02} & \textbf{r03} & \textbf{r04} &
+\textbf{r05} & \textbf{r06} & \textbf{r07} & \textbf{r08} & \textbf{r09} & \textbf{r10} \\
+\midrule
+\endhead
+Redis & 3 & A & & & & & & & & & & \\
+Redis & 3 & B & & & & & & & & & & \\
+Redis & 3 & C & & & & & & & & & & \\
+Redis & 3 & D & & & & & & & & & & \\
+Redis & 3 & E & & & & & & & & & & \\
+Redis & 5 & A & & & & & & & & & & \\
+Redis & 5 & B & & & & & & & & & & \\
+Redis & 5 & C & & & & & & & & & & \\
+Redis & 5 & D & & & & & & & & & & \\
+Redis & 5 & E & & & & & & & & & & \\
+\midrule
+MongoDB & 3 & A & & & & & & & & & & \\
+MongoDB & 3 & B & & & & & & & & & & \\
+MongoDB & 3 & C & & & & & & & & & & \\
+MongoDB & 3 & D & & & & & & & & & & \\
+MongoDB & 3 & E & & & & & & & & & & \\
+MongoDB & 5 & A & & & & & & & & & & \\
+MongoDB & 5 & B & & & & & & & & & & \\
+MongoDB & 5 & C & & & & & & & & & & \\
+MongoDB & 5 & D & & & & & & & & & & \\
+MongoDB & 5 & E & & & & & & & & & & \\
+\midrule
+Cassandra & 3 & A & & & & & & & & & & \\
+Cassandra & 3 & B & & & & & & & & & & \\
+Cassandra & 3 & C & & & & & & & & & & \\
+Cassandra & 3 & D & & & & & & & & & & \\
+Cassandra & 3 & E & & & & & & & & & & \\
+Cassandra & 5 & A & & & & & & & & & & \\
+Cassandra & 5 & B & & & & & & & & & & \\
+Cassandra & 5 & C & & & & & & & & & & \\
+Cassandra & 5 & D & & & & & & & & & & \\
+Cassandra & 5 & E & & & & & & & & & & \\
+\bottomrule
+\end{longtable}
+
+\subsection{Latency per run and per operation}
+
+\begin{longtable}{@{}lrllrrrrrrr@{}}
+\toprule
+\textbf{DB} & \textbf{N} & \textbf{WL} & \textbf{Op} & \textbf{Rep} & \textbf{Avg ($\mu$s)} &
+\textbf{Min} & \textbf{Max} & \textbf{p95} & \textbf{p99} & \textbf{Errors} \\
+\midrule
+\endhead
+Redis & 3 & A & READ   & 1 & & & & & & \\
+Redis & 3 & A & UPDATE & 1 & & & & & & \\
+\ldots & \ldots & \ldots & \ldots & \ldots & & & & & & \\
+\bottomrule
+\end{longtable}
+
+\noindent Tip: complete these tables from \texttt{raw\_results.csv}, or attach the CSV as-is
+next to the appendix and reference it here. The aggregated values (mean, standard
+deviation) are in \texttt{summary.csv}, and the 3 vs 5 node comparison is in
+\texttt{replication\_impact.csv}.
+
+\end{document}

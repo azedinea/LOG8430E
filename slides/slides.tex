@@ -1,0 +1,186 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usetheme{metropolis}   % if metropolis is not installed: \usetheme{Madrid}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TO FILL: #1]}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% One colour per database, used consistently on every chart
+\definecolor{redis}{HTML}{D82C20}
+\definecolor{mongodb}{HTML}{13AA52}
+\definecolor{cassandra}{HTML}{1287B1}
+
+\title{Replicated NoSQL Databases under YCSB}
+\subtitle{Redis, MongoDB and Cassandra on 3 and 5 nodes}
+\author{\todo{Author}}
+\institute{\todo{Course} --- \todo{Institution}}
+\date{\todo{Date}}
+
+\begin{document}
+
+\maketitle
+
+%---------------------------------------------------------------------
+\begin{frame}{Motivation}
+\begin{itemize}
+  \item Big Data ``Vs'': \textbf{volume}, \textbf{velocity}, \textbf{variety}
+  \item NoSQL: relax ACID or schema $\rightarrow$ horizontal scalability, availability
+  \item Availability comes from \textbf{replication}, but what does each extra replica cost?
+  \item Question: how do Redis, MongoDB and Cassandra behave on \alert{3 vs 5 replicated nodes}?
+\end{itemize}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Three data models}
+\begin{columns}[T]
+\column{0.32\textwidth}
+\textbf{\textcolor{redis}{Key-value}} --- Redis\\[0.5em]
+\texttt{user4562} $\rightarrow$ hash\\
+\{field0: ``\ldots'', \ldots\}
+\column{0.32\textwidth}
+\textbf{\textcolor{mongodb}{Document}} --- MongoDB\\[0.5em]
+\texttt{\{ \_id: "user4562",}\\
+\texttt{\ \ field0: "\ldots", \ldots \}}
+\column{0.32\textwidth}
+\textbf{\textcolor{cassandra}{Wide-column}} --- Cassandra\\[0.5em]
+partition key \texttt{y\_id}\\
+$\rightarrow$ columns \texttt{field0..9}
+\end{columns}
+\vspace{1em}
+\small Same YCSB record (10 fields $\times$ 100\,B) in each model.
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{How each system replicates}
+\begin{itemize}
+  \item \textbf{\textcolor{redis}{Redis}}: single leader, \textbf{asynchronous}. The primary
+        answers, then streams to the replicas
+  \item \textbf{\textcolor{mongodb}{MongoDB}}: replica set, single primary, oplog.
+        \texttt{w=majority} waits for 2 of 3, then 3 of 5 members
+  \item \textbf{\textcolor{cassandra}{Cassandra}}: \textbf{leaderless} ring. With RF = $N$,
+        \texttt{QUORUM} needs 2 of 3, then 3 of 5 replicas, for reads \emph{and} writes
+\end{itemize}
+\vspace{0.5em}
+\small Majority quorum $= \lfloor N/2 \rfloor + 1$: going from 3 to 5 nodes adds one node to every wait.
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Synthesis}
+\small
+\begin{tabularx}{\textwidth}{@{}lLLL@{}}
+\toprule
+ & \textbf{Redis} & \textbf{MongoDB} & \textbf{Cassandra} \\
+\midrule
+Storage & RAM & B-tree + cache & LSM on disk \\
+Replication & Leader, async & Leader, majority & Leaderless, quorum \\
+Write acked after & Primary & 2/3 $\rightarrow$ 3/5 & 2/3 $\rightarrow$ 3/5 \\
+Reads served by & Primary & Primary & Quorum of replicas \\
+Range scans & Emulated & Native (index) & Token range \\
+Best fit & Latency, cache & Rich queries, variety & Volume, write-heavy, multi-DC \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Methodology (TP2 guide)}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\small
+\textbf{Deployments}: one container per node, on a single host
+\begin{itemize}
+  \item 3 nodes, then 5 nodes, for each database
+  \item full replication: every node holds all the data
+  \item connectivity check before YCSB: write on one node, read on the others
+\end{itemize}
+\column{0.48\textwidth}
+\small
+\textbf{YCSB}
+\begin{itemize}
+  \item workloads A, B, C, D, E
+  \item 10 times each: delete $\rightarrow$ load $\rightarrow$ run $\rightarrow$ delete
+  \item 100\,k records $\times$ 1\,KB, 100\,k operations, 16 threads
+  \item mean $\pm$ standard deviation over the 10 repetitions
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Results --- throughput}
+\centering
+\fbox{\parbox[c][5cm][c]{0.85\textwidth}{\centering \todo{grouped bars: workloads on the x-axis,
+6 bars (3 databases $\times$ 3/5 nodes, light/dark shade), error bars = standard deviation}}}
+% \includegraphics[width=0.85\textwidth]{figures/throughput.pdf}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Results --- latency}
+\centering
+\fbox{\parbox[c][5cm][c]{0.85\textwidth}{\centering \todo{average and p99 latency per operation,
+workloads A (writes) and C (reads), 3 vs 5 nodes ($\mu$s)}}}
+% \includegraphics[width=0.85\textwidth]{figures/latency.pdf}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Impact of going from 3 to 5 nodes}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Change (\%)} & \textcolor{redis}{\textbf{Redis}} & \textcolor{mongodb}{\textbf{MongoDB}} & \textcolor{cassandra}{\textbf{Cassandra}} \\
+\midrule
+Throughput A & & & \\
+Throughput C & & & \\
+UPDATE latency (A) & & & \\
+READ latency (C) & & & \\
+\bottomrule
+\end{tabular}
+\vspace{0.5em}
+
+\begin{itemize}
+  \item Expected: \textcolor{redis}{Redis} $\approx$ unchanged (async);
+        \textcolor{mongodb}{MongoDB} slower writes only;
+        \textcolor{cassandra}{Cassandra} slower reads and writes
+  \item \todo{measured values from replication\_impact.csv}
+\end{itemize}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Workload E (short ranges)}
+\begin{itemize}
+  \item \textcolor{mongodb}{MongoDB}: range traversal of the \texttt{\_id} index
+  \item \textcolor{cassandra}{Cassandra}: token-range scan at QUORUM
+  \item \textcolor{redis}{Redis}: \textbf{no native scan} --- the binding runs
+        \texttt{ZRANGEBYSCORE}, then one \texttt{HGETALL} round trip per key (up to 100)
+\end{itemize}
+\todo{scan throughput, 3 vs 5 nodes}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Discussion}
+\begin{itemize}
+  \item \todo{measured ranking per workload, linked to hypotheses H1--H3 and R1--R4}
+  \item Replication buys \textbf{availability}, not capacity: 5 nodes store 5 copies
+  \item PACELC: stronger acknowledgement (majority, quorum) $\rightarrow$ durability, at a
+        latency cost that grows with $N$
+  \item Redis stays fast because its replicas are asynchronous, but can lose writes on failover
+\end{itemize}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Limitations and conclusion}
+\textbf{Limitations}
+\begin{itemize}
+  \item All nodes on one host: shared CPU and disk, unrealistically low network latency
+  \item Resources per node: 5 nodes use more of the host than 3
+  \item Asymmetric acknowledgement (Redis primary only vs majority / quorum)
+  \item Reads always on the primary for Redis and MongoDB
+\end{itemize}
+\textbf{Future work}: one machine per node, \texttt{w=1} / \texttt{ONE}, reads from replicas,
+behaviour during a node failure.
+\end{frame}
+
+\end{document}
