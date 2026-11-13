@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!//usr/bin/env bash
 # Complete YCSB campaign for ONE database and ONE cluster size, following the TP2 guide:
 #   1. start the replicated cluster (3 or 5 containers, one node each)
 #   2. check connectivity and replication (scripts/check-cluster.sh)
@@ -14,7 +14,7 @@
 #
 # Launch from the config/ folder (Linux, macOS, WSL or Git Bash).
 # Outputs go to results/<db>-<n>/ ; the cluster is left running (run-everything.sh stops it).
-
+set -x
 set -euo pipefail
 
 DB="${1:?usage: run-all.sh <redis|mongodb|cassandra> <3|5> [repetitions] [threads]}"
@@ -29,6 +29,7 @@ CASS_CL="${CASS_CL:-QUORUM}"
 COMPOSE="docker-compose-${DB}-${N}.yml"
 OUT="results/${DB}-${N}"
 [ -f "$COMPOSE" ] || { echo "missing $COMPOSE"; exit 1; }
+
 dc() { docker compose -f "$COMPOSE" "$@"; }
 
 nodes() { local prefix="$1" sep="${2:- }" out=""; for i in $(seq 1 "$N"); do out+="${out:+$sep}${prefix}${i}"; done; echo "$out"; }
@@ -82,7 +83,7 @@ mkdir -p "$OUT"
 } > "$OUT/environment.txt"
 
 echo "### Step 1 - start the $N-node $DB cluster"
-dc build ycsb
+dc build ${NO_CACHE:+--no-cache} ycsb
 # shellcheck disable=SC2086
 dc up -d --wait --wait-timeout 900 $NODES
 case "$DB" in

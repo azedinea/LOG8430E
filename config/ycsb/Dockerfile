@@ -12,7 +12,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends git \
 WORKDIR /src
 RUN git clone https://github.com/brianfrankcooper/YCSB.git . \
  && git checkout ${YCSB_COMMIT}
-RUN mvn -q -B -DskipTests -Dcheckstyle.skip=true \
+
+RUN rm -f mongodb/src/main/java/site/ycsb/db/AsyncMongoDbClient.java \
+          mongodb/src/test/java/site/ycsb/db/AsyncMongoDbClientTest.java \
+&& perl -0pi -e 's#\s*<dependency>\s*<groupId>com\.allanbank</groupId>.*?</dependency>##s; s#\s*<repositories>.*?</repositories>##s' mongodb/pom.xml\
+&& ! grep -q allanbank mongodb/pom.xml
+
+RUN mvn -q -B -Dmaven.test.skip=true -Dcheckstyle.skip=true \
       -pl site.ycsb:redis-binding,site.ycsb:mongodb-binding,site.ycsb:cassandra-binding \
       -am clean package
 # One self-contained directory per binding (bin/ycsb + lib/)

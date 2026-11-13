@@ -8,7 +8,7 @@
 # Optional environment variables: DATABASES="redis mongodb cassandra", SIZES="3 5",
 # plus those of run-all.sh (WORKLOADS, OPS_E, MONGO_W, CASS_CL).
 # Launch from the config/ folder (Linux, macOS, WSL or Git Bash).
-
+set -x
 set -euo pipefail
 
 REPS="${1:-10}"
