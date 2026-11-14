@@ -1,0 +1,16 @@
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+ Container bench-redis-5-ycsb-run-1ff26162e1ce Creating 
+ Container bench-redis-5-ycsb-run-1ff26162e1ce Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
+Command line: -db site.ycsb.db.RedisClient -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
+YCSB Client 0.18.0-SNAPSHOT
+
+Loading workload...
+Starting test.
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+2026-11-13 03:06:00:297 0 sec: 0 operations; est completion in 0 second 
+2026-11-13 03:06:10:141 9 sec: 32499 operations; 3251.2 current ops/sec; est completion in 21 seconds [INSERT: Count=32499, Max=82239, Min=760, Avg=4797.81, 50=3373, 90=8575, 99=23247, 99.9=70463, 99.99=81343] 
+2026-11-13 03:06:20:141 19 sec: 57556 operations; 2505.7 current ops/sec; est completion in 15 seconds [INSERT: Count=25063, Max=77247, Min=526, Avg=6368.8, 50=3961, 90=10727, 99=56639, 99.9=68671, 99.99=76799] 
+2026-11-13 03:06:30:142 29 sec: 94915 operations; 3735.9 current ops/sec; est completion in 2 second [INSERT: Count=37353, Max=82495, Min=962, Avg=4271.78, 50=3263, 90=7179, 99=15159, 99.9=69567, 99.99=81663] 
+2026-11-13 03:06:31:572 31 sec: 100000 operations; 3553.46 current ops/sec; [CLEANUP: Count=16, Max=867, Min=55, Avg=196.56, 50=108, 90=548, 99=867, 99.9=867, 99.99=867] [INSERT: Count=5085, Max=55007, Min=942, Avg=4400.16, 50=3451, 90=7491, 99=15919, 99.9=53919, 99.99=55007] 

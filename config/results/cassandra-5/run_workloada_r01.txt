@@ -1,0 +1,171 @@
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2: Name or service not known
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2: Name or service not known
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+site.ycsb.DBException: java.lang.IllegalArgumentException: cassandra2
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:235)
+	at site.ycsb.DBWrapper.init(DBWrapper.java:90)
+	at site.ycsb.ClientThread.run(ClientThread.java:91)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.IllegalArgumentException: cassandra2
+	at com.datastax.driver.core.Cluster$Builder.addContactPoint(Cluster.java:839)
+	at com.datastax.driver.core.Cluster$Builder.addContactPoints(Cluster.java:859)
+	at site.ycsb.db.CassandraCQLClient.init(CassandraCQLClient.java:189)
+	... 3 more
+[OVERALL], RunTime(ms), 4174
+[OVERALL], Throughput(ops/sec), 0.0
+[TOTAL_GCS_G1_Young_Generation], Count, 2
+[TOTAL_GC_TIME_G1_Young_Generation], Time(ms), 43
+[TOTAL_GC_TIME_%_G1_Young_Generation], Time(%), 1.0301868711068518
+[TOTAL_GCS_G1_Old_Generation], Count, 0
+[TOTAL_GC_TIME_G1_Old_Generation], Time(ms), 0
+[TOTAL_GC_TIME_%_G1_Old_Generation], Time(%), 0.0
+[TOTAL_GCs], Count, 2
+[TOTAL_GC_TIME], Time(ms), 43
+[TOTAL_GC_TIME_%], Time(%), 1.0301868711068518

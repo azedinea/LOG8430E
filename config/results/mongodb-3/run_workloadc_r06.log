@@ -1,0 +1,20 @@
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+ Container bench-mongodb-3-ycsb-run-bed76245808d Creating 
+ Container bench-mongodb-3-ycsb-run-bed76245808d Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/mongodb/mongodb-binding/conf:/opt/ycsb/mongodb/conf:/opt/ycsb/mongodb/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/mongodb/lib/mongodb-driver-core-5.1.0.jar:/opt/ycsb/mongodb/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/mongodb/lib/mongodb-driver-sync-5.1.0.jar:/opt/ycsb/mongodb/lib/slf4j-api-1.7.25.jar:/opt/ycsb/mongodb/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/mongodb/lib/bson-5.1.0.jar:/opt/ycsb/mongodb/lib/logback-classic-1.1.2.jar:/opt/ycsb/mongodb/lib/bson-record-codec-5.1.0.jar:/opt/ycsb/mongodb/lib/mongodb-binding-0.18.0-SNAPSHOT.jar:/opt/ycsb/mongodb/lib/logback-core-1.1.2.jar:/opt/ycsb/mongodb/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/mongodb/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/mongodb/lib/snappy-java-1.1.7.1.jar site.ycsb.Client -db site.ycsb.db.MongoDbClient -s -P workloads/workloadc -P /config/common.properties -threads 16 -p mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32 -t
+Command line: -db site.ycsb.db.MongoDbClient -s -P workloads/workloadc -P /config/common.properties -threads 16 -p mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32 -t
+YCSB Client 0.18.0-SNAPSHOT
+
+Loading workload...
+Starting test.
+2026-11-13 07:46:11:385 0 sec: 0 operations; est completion in 0 second 
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+2026-11-13 07:46:21:283 9 sec: 9174 operations; 917.68 current ops/sec; est completion in 1 minute [READ: Count=9174, Max=523519, Min=294, Avg=15793.41, 50=2543, 90=76223, 99=96895, 99.9=520191, 99.99=523519] 
+2026-11-13 07:46:31:285 19 sec: 24620 operations; 1544.45 current ops/sec; est completion in 1 minute [READ: Count=15446, Max=101759, Min=210, Avg=10321.38, 50=1650, 90=63231, 99=90047, 99.9=96831, 99.99=100415] 
+2026-11-13 07:46:41:285 29 sec: 37396 operations; 1277.6 current ops/sec; est completion in 51 seconds [READ: Count=12776, Max=200191, Min=204, Avg=12514.24, 50=1670, 90=80895, 99=93887, 99.9=101759, 99.99=193535] 
+2026-11-13 07:46:51:280 39 sec: 48263 operations; 1087.24 current ops/sec; est completion in 43 seconds [READ: Count=10867, Max=180223, Min=227, Avg=14700.1, 50=2032, 90=82687, 99=94527, 99.9=102399, 99.99=179327] 
+2026-11-13 07:47:01:280 49 sec: 62202 operations; 1393.9 current ops/sec; est completion in 31 seconds [READ: Count=13939, Max=189055, Min=225, Avg=11458.95, 50=1685, 90=78527, 99=90751, 99.9=101439, 99.99=186111] 
+2026-11-13 07:47:11:280 59 sec: 75075 operations; 1287.3 current ops/sec; est completion in 20 seconds [READ: Count=12873, Max=187007, Min=233, Avg=12413.13, 50=1700, 90=79999, 99=92991, 99.9=100735, 99.99=182527] 
+2026-11-13 07:47:21:274 69 sec: 85922 operations; 1085.35 current ops/sec; est completion in 12 seconds [READ: Count=10847, Max=193151, Min=230, Avg=14739.63, 50=2061, 90=82943, 99=94335, 99.9=102143, 99.99=107711] 
+2026-11-13 07:47:29:273 77 sec: 100000 operations; 1759.75 current ops/sec; [READ: Count=14078, Max=107199, Min=165, Avg=8539.03, 50=1102, 90=7419, 99=89151, 99.9=97023, 99.99=104639] [CLEANUP: Count=16, Max=37407, Min=2, Avg=2340.25, 50=3, 90=11, 99=37407, 99.9=37407, 99.99=37407] 

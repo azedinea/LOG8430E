@@ -1,0 +1,43 @@
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+ Container bench-mongodb-3-ycsb-run-ef6b2d1091a9 Creating 
+ Container bench-mongodb-3-ycsb-run-ef6b2d1091a9 Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/mongodb/mongodb-binding/conf:/opt/ycsb/mongodb/conf:/opt/ycsb/mongodb/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/mongodb/lib/mongodb-driver-core-5.1.0.jar:/opt/ycsb/mongodb/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/mongodb/lib/mongodb-driver-sync-5.1.0.jar:/opt/ycsb/mongodb/lib/slf4j-api-1.7.25.jar:/opt/ycsb/mongodb/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/mongodb/lib/bson-5.1.0.jar:/opt/ycsb/mongodb/lib/logback-classic-1.1.2.jar:/opt/ycsb/mongodb/lib/bson-record-codec-5.1.0.jar:/opt/ycsb/mongodb/lib/mongodb-binding-0.18.0-SNAPSHOT.jar:/opt/ycsb/mongodb/lib/logback-core-1.1.2.jar:/opt/ycsb/mongodb/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/mongodb/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/mongodb/lib/snappy-java-1.1.7.1.jar site.ycsb.Client -db site.ycsb.db.MongoDbClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32 -load
+Command line: -db site.ycsb.db.MongoDbClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p mongodb.url=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32 -load
+YCSB Client 0.18.0-SNAPSHOT
+
+Loading workload...
+Starting test.
+2026-11-13 08:29:23:164 0 sec: 0 operations; est completion in 0 second 
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+2026-11-13 08:29:33:106 10 sec: 2966 operations; 296.57 current ops/sec; est completion in 5 minutes [INSERT: Count=2966, Max=561663, Min=5584, Avg=50733.17, 50=34431, 90=97151, 99=174975, 99.9=543231, 99.99=561663] 
+2026-11-13 08:29:43:101 19 sec: 6289 operations; 332.43 current ops/sec; est completion in 4 minutes [INSERT: Count=3323, Max=188031, Min=5800, Avg=48220.22, 50=33151, 90=93119, 99=120511, 99.9=183807, 99.99=188031] 
+2026-11-13 08:29:53:102 29 sec: 9404 operations; 311.5 current ops/sec; est completion in 4 minutes [INSERT: Count=3115, Max=227455, Min=5456, Avg=51399.87, 50=45247, 90=95999, 99=175871, 99.9=200063, 99.99=227455] 
+2026-11-13 08:30:03:101 39 sec: 12037 operations; 263.3 current ops/sec; est completion in 4 minutes [INSERT: Count=2633, Max=299007, Min=4676, Avg=60587.93, 50=62751, 90=103871, 99=198015, 99.9=296703, 99.99=299007] 
+2026-11-13 08:30:13:096 49 sec: 15186 operations; 315.09 current ops/sec; est completion in 4 minutes [INSERT: Count=3150, Max=197759, Min=4018, Avg=50897.76, 50=40223, 90=98879, 99=184703, 99.9=193151, 99.99=197759] 
+2026-11-13 08:30:23:097 59 sec: 18406 operations; 322 current ops/sec; est completion in 4 minutes [INSERT: Count=3219, Max=683519, Min=3600, Avg=49546.1, 50=30399, 90=97983, 99=199039, 99.9=629247, 99.99=683519] 
+2026-11-13 08:30:33:096 69 sec: 22112 operations; 370.6 current ops/sec; est completion in 4 minutes [INSERT: Count=3709, Max=179455, Min=5528, Avg=43331.82, 50=28607, 90=92607, 99=143871, 99.9=177535, 99.99=179455] 
+2026-11-13 08:30:43:091 79 sec: 25701 operations; 359.08 current ops/sec; est completion in 3 minutes [INSERT: Count=3586, Max=169599, Min=5212, Avg=44402.73, 50=36255, 90=90559, 99=149887, 99.9=168319, 99.99=169599] 
+2026-11-13 08:30:53:090 89 sec: 30365 operations; 466.4 current ops/sec; est completion in 3 minutes [INSERT: Count=4664, Max=256383, Min=4268, Avg=34410.43, 50=16039, 90=76095, 99=149375, 99.9=244479, 99.99=256383] 
+2026-11-13 08:31:03:090 99 sec: 33654 operations; 328.9 current ops/sec; est completion in 3 minutes [INSERT: Count=3289, Max=308991, Min=5152, Avg=48603.67, 50=39071, 90=94527, 99=189567, 99.9=308735, 99.99=308991] 
+2026-11-13 08:31:13:088 109 sec: 36058 operations; 240.47 current ops/sec; est completion in 3 minutes [INSERT: Count=2404, Max=352767, Min=6628, Avg=66559.05, 50=72319, 90=117439, 99=258943, 99.9=352511, 99.99=352767] 
+2026-11-13 08:31:23:087 119 sec: 38619 operations; 256.1 current ops/sec; est completion in 3 minutes [INSERT: Count=2561, Max=493823, Min=6172, Avg=62043.74, 50=56511, 90=106047, 99=209663, 99.9=491775, 99.99=493823] 
+2026-11-13 08:31:33:087 129 sec: 41909 operations; 329 current ops/sec; est completion in 3 minutes [INSERT: Count=3290, Max=195327, Min=5204, Avg=48676.55, 50=39167, 90=96383, 99=177151, 99.9=192895, 99.99=195327] 
+2026-11-13 08:31:43:082 139 sec: 45414 operations; 350.68 current ops/sec; est completion in 2 minutes [INSERT: Count=3505, Max=281087, Min=4046, Avg=45876.91, 50=33823, 90=93567, 99=184191, 99.9=242303, 99.99=281087] 
+2026-11-13 08:31:53:083 149 sec: 48701 operations; 328.7 current ops/sec; est completion in 2 minutes [INSERT: Count=3287, Max=499199, Min=5604, Avg=48301.61, 50=34879, 90=98495, 99=197759, 99.9=396031, 99.99=499199] 
+2026-11-13 08:32:03:084 159 sec: 52246 operations; 354.46 current ops/sec; est completion in 2 minutes [INSERT: Count=3545, Max=370175, Min=5072, Avg=45250.19, 50=25983, 90=93631, 99=179711, 99.9=332543, 99.99=370175] 
+2026-11-13 08:32:13:078 169 sec: 55643 operations; 339.87 current ops/sec; est completion in 2 minutes [INSERT: Count=3397, Max=366847, Min=4688, Avg=47258.36, 50=35711, 90=93311, 99=181247, 99.9=308223, 99.99=366847] 
+2026-11-13 08:32:23:079 179 sec: 59248 operations; 360.5 current ops/sec; est completion in 2 minutes [INSERT: Count=3605, Max=484863, Min=4468, Avg=44325.3, 50=33759, 90=91263, 99=188415, 99.9=441599, 99.99=484863] 
+2026-11-13 08:32:33:078 189 sec: 62957 operations; 370.9 current ops/sec; est completion in 1 minute [INSERT: Count=3709, Max=303615, Min=4544, Avg=42817.39, 50=26767, 90=88511, 99=147583, 99.9=302591, 99.99=303615] 
+2026-11-13 08:32:43:075 199 sec: 66476 operations; 352.01 current ops/sec; est completion in 1 minute [INSERT: Count=3519, Max=237567, Min=4956, Avg=45752.56, 50=34399, 90=93887, 99=171903, 99.9=232063, 99.99=237567] 
+2026-11-13 08:32:53:076 209 sec: 70007 operations; 353.14 current ops/sec; est completion in 1 minute [INSERT: Count=3531, Max=238975, Min=4268, Avg=45099.69, 50=33407, 90=89279, 99=156031, 99.9=235519, 99.99=238975] 
+2026-11-13 08:33:03:076 219 sec: 73109 operations; 310.17 current ops/sec; est completion in 1 minute [INSERT: Count=3102, Max=404223, Min=5376, Avg=51810.65, 50=47071, 90=99775, 99=187135, 99.9=402175, 99.99=404223] 
+2026-11-13 08:33:13:071 229 sec: 76797 operations; 368.95 current ops/sec; est completion in 1 minute [INSERT: Count=3688, Max=199423, Min=4940, Avg=43346.5, 50=25295, 90=86783, 99=135551, 99.9=196863, 99.99=199423] 
+2026-11-13 08:33:23:072 239 sec: 79856 operations; 305.9 current ops/sec; est completion in 1 minute [INSERT: Count=3059, Max=347903, Min=5428, Avg=51736.65, 50=42463, 90=93247, 99=188415, 99.9=283391, 99.99=347903] 
+2026-11-13 08:33:33:071 249 sec: 82827 operations; 297.1 current ops/sec; est completion in 52 seconds [INSERT: Count=2971, Max=199039, Min=4904, Avg=53537.78, 50=58143, 90=100671, 99=179327, 99.9=189055, 99.99=199039] 
+2026-11-13 08:33:43:069 259 sec: 86007 operations; 318.1 current ops/sec; est completion in 43 seconds [INSERT: Count=3180, Max=320255, Min=3744, Avg=50835.96, 50=29119, 90=95551, 99=210943, 99.9=317695, 99.99=320255] 
+2026-11-13 08:33:53:069 269 sec: 88631 operations; 262.4 current ops/sec; est completion in 35 seconds [INSERT: Count=2624, Max=379135, Min=4440, Avg=61297.69, 50=62975, 90=99775, 99=298495, 99.9=363007, 99.99=379135] 
+2026-11-13 08:34:03:068 279 sec: 91867 operations; 323.6 current ops/sec; est completion in 25 seconds [INSERT: Count=3236, Max=313599, Min=5168, Avg=49415.39, 50=26719, 90=96895, 99=194047, 99.9=309759, 99.99=313599] 
+2026-11-13 08:34:13:062 289 sec: 94959 operations; 309.39 current ops/sec; est completion in 16 seconds [INSERT: Count=3092, Max=299263, Min=3952, Avg=51702.19, 50=41407, 90=97407, 99=183679, 99.9=297215, 99.99=299263] 
+2026-11-13 08:34:23:062 299 sec: 97962 operations; 300.3 current ops/sec; est completion in 7 second [INSERT: Count=3003, Max=245631, Min=3458, Avg=52846.17, 50=42911, 90=100863, 99=187263, 99.9=244991, 99.99=245631] 
+2026-11-13 08:34:30:684 307 sec: 100000 operations; 267.38 current ops/sec; [CLEANUP: Count=16, Max=18191, Min=3, Avg=1169.06, 50=4, 90=460, 99=18191, 99.9=18191, 99.99=18191] [INSERT: Count=2038, Max=311807, Min=3070, Avg=55482.94, 50=53247, 90=99647, 99=175743, 99.9=311295, 99.99=311807] 

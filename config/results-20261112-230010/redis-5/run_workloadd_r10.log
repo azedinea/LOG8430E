@@ -1,0 +1,13 @@
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+ Container bench-redis-5-ycsb-run-cdb594deec2f Creating 
+ Container bench-redis-5-ycsb-run-cdb594deec2f Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -t
+Command line: -db site.ycsb.db.RedisClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -t
+YCSB Client 0.18.0-SNAPSHOT
+
+Loading workload...
+Starting test.
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+2026-11-13 03:18:07:163 0 sec: 0 operations; est completion in 0 second 
+2026-11-13 03:18:14:466 7 sec: 100000 operations; 13363.62 current ops/sec; [READ: Count=95126, Max=61823, Min=85, Avg=1090.05, 50=738, 90=1996, 99=4179, 99.9=20719, 99.99=58239] [CLEANUP: Count=16, Max=557, Min=52, Avg=103.44, 50=65, 90=131, 99=557, 99.9=557, 99.99=557] [INSERT: Count=4874, Max=55487, Min=537, Avg=2314.83, 50=1550, 90=4065, 99=8759, 99.9=33311, 99.99=55487] 

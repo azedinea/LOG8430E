@@ -1,0 +1,15 @@
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+ Container bench-redis-5-ycsb-run-e27981a99e3e Creating 
+ Container bench-redis-5-ycsb-run-e27981a99e3e Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
+Command line: -db site.ycsb.db.RedisClient -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
+YCSB Client 0.18.0-SNAPSHOT
+
+Loading workload...
+Starting test.
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+2026-11-13 03:29:10:293 0 sec: 0 operations; est completion in 0 second 
+2026-11-13 03:29:20:151 10 sec: 45938 operations; 4593.34 current ops/sec; est completion in 12 seconds [INSERT: Count=45944, Max=70911, Min=729, Avg=3404.53, 50=2637, 90=5375, 99=11807, 99.9=58111, 99.99=66943] 
+2026-11-13 03:29:30:151 20 sec: 83908 operations; 3797 current ops/sec; est completion in 4 second [INSERT: Count=37967, Max=84479, Min=731, Avg=4202.16, 50=2655, 90=6295, 99=55199, 99.9=76095, 99.99=82367] 
+2026-11-13 03:29:34:136 23 sec: 100000 operations; 4038.14 current ops/sec; [CLEANUP: Count=16, Max=1112, Min=81, Avg=191.88, 50=111, 90=288, 99=1112, 99.9=1112, 99.99=1112] [INSERT: Count=16089, Max=55039, Min=513, Avg=3929.93, 50=3221, 90=6911, 99=11695, 99.9=21375, 99.99=55039] 

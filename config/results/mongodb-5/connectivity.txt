@@ -1,0 +1,22 @@
+=== Connectivity check: mongodb, 5 nodes (2026-11-13T10:03:33-05:00) ===
+NAME           STATUS
+bench-mongo1   Up 27 seconds (healthy)
+bench-mongo2   Up 29 seconds (healthy)
+bench-mongo3   Up 28 seconds (healthy)
+bench-mongo4   Up 28 seconds (healthy)
+bench-mongo5   Up 28 seconds (healthy)
+
+--- rs.status()
+mongo1:27017  PRIMARY  health=1
+mongo2:27017  SECONDARY  health=1
+mongo3:27017  SECONDARY  health=1
+mongo4:27017  SECONDARY  health=1
+mongo5:27017  SECONDARY  health=1
+--- insert on the primary with w=5, read on every secondary
+{ acknowledged: true, insertedId: 1 }
+mongo2: findOne -> ok
+mongo3: findOne -> ok
+mongo4: findOne -> ok
+mongo5: findOne -> ok
+
+CHECK OK: mongodb cluster with 5 nodes is replicated and reachable

@@ -1,0 +1,31 @@
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+ Container bench-cassandra-3-ycsb-run-f8ffb21aad46 Creating 
+ Container bench-cassandra-3-ycsb-run-f8ffb21aad46 Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/cassandra/cassandra-binding/conf:/opt/ycsb/cassandra/conf:/opt/ycsb/cassandra/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/cassandra/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/cassandra/lib/netty-transport-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/slf4j-api-1.7.25.jar:/opt/ycsb/cassandra/lib/netty-buffer-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/cassandra/lib/cassandra-driver-core-3.0.0.jar:/opt/ycsb/cassandra/lib/metrics-core-3.1.2.jar:/opt/ycsb/cassandra/lib/guava-16.0.1.jar:/opt/ycsb/cassandra/lib/cassandra-binding-0.18.0-SNAPSHOT.jar:/opt/ycsb/cassandra/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/cassandra/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/cassandra/lib/netty-common-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/netty-codec-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/netty-handler-4.0.33.Final.jar site.ycsb.Client -db site.ycsb.db.CassandraCQLClient -s -P workloads/workloadb -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM -t
+Command line: -db site.ycsb.db.CassandraCQLClient -s -P workloads/workloadb -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM -t
+YCSB Client 0.18.0-SNAPSHOT
+
+Loading workload...
+Starting test.
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+2026-11-14 00:03:28:344 0 sec: 0 operations; est completion in 0 second 
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by io.netty.util.internal.PlatformDependent0 (file:/opt/ycsb/cassandra/lib/netty-common-4.0.33.Final.jar) to field java.nio.Buffer.address
+WARNING: Please consider reporting this to the maintainers of io.netty.util.internal.PlatformDependent0
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+Nov 14, 2026 12:03:28 AM io.netty.util.internal.PlatformDependent <clinit>
+INFO: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+2026-11-14 00:03:38:251 10 sec: 10273 operations; 1027.2 current ops/sec; est completion in 1 minute [READ: Count=9776, Max=274431, Min=1325, Avg=13787.99, 50=6931, 90=34175, 99=83263, 99.9=181375, 99.99=274431] [UPDATE: Count=504, Max=135551, Min=1634, Avg=10716.52, 50=5631, 90=22143, 99=78463, 99.9=135551, 99.99=135551] 
+2026-11-14 00:03:48:249 20 sec: 21235 operations; 1096.31 current ops/sec; est completion in 1 minute [READ: Count=10365, Max=195839, Min=920, Avg=14730.25, 50=6131, 90=53343, 99=81215, 99.9=177407, 99.99=189311] [UPDATE: Count=591, Max=209279, Min=1034, Avg=11404.71, 50=4803, 90=33247, 99=73279, 99.9=209279, 99.99=209279] 
+2026-11-14 00:03:58:247 29 sec: 33773 operations; 1254.05 current ops/sec; est completion in 59 seconds [READ: Count=11908, Max=301823, Min=1250, Avg=12931.42, 50=5591, 90=37023, 99=78527, 99.9=282879, 99.99=296191] [UPDATE: Count=629, Max=279295, Min=1262, Avg=8409.77, 50=4235, 90=15159, 99=58431, 99.9=279295, 99.99=279295] 
+2026-11-14 00:04:08:247 39 sec: 46175 operations; 1240.2 current ops/sec; est completion in 47 seconds [READ: Count=11743, Max=106751, Min=973, Avg=13010.09, 50=5775, 90=47327, 99=76351, 99.9=94783, 99.99=102847] [UPDATE: Count=659, Max=73727, Min=1050, Avg=10447.18, 50=4647, 90=39263, 99=62463, 99.9=73727, 99.99=73727] 
+2026-11-14 00:04:18:250 49 sec: 57129 operations; 1095.4 current ops/sec; est completion in 38 seconds [READ: Count=10435, Max=166527, Min=1012, Avg=14889.85, 50=6139, 90=54559, 99=80703, 99.9=117247, 99.99=164351] [UPDATE: Count=522, Max=111295, Min=933, Avg=9721.81, 50=4359, 90=21551, 99=64543, 99.9=111295, 99.99=111295] 
+2026-11-14 00:04:28:243 59 sec: 72841 operations; 1571.83 current ops/sec; est completion in 23 seconds [READ: Count=14932, Max=84671, Min=817, Avg=10162.92, 50=4807, 90=26351, 99=65727, 99.9=76671, 99.99=81535] [UPDATE: Count=777, Max=78975, Min=995, Avg=9327.02, 50=4415, 90=24511, 99=65535, 99.9=78975, 99.99=78975] 
+2026-11-14 00:04:38:243 69 sec: 83887 operations; 1104.6 current ops/sec; est completion in 14 seconds [READ: Count=10522, Max=186751, Min=815, Avg=14695.73, 50=5627, 90=58047, 99=80383, 99.9=109951, 99.99=175359] [UPDATE: Count=524, Max=74431, Min=1324, Avg=10601.08, 50=4279, 90=36319, 99=67519, 99.9=74431, 99.99=74431] 
+2026-11-14 00:04:48:243 79 sec: 98684 operations; 1479.7 current ops/sec; est completion in 2 second [READ: Count=14044, Max=159871, Min=727, Avg=10842, 50=5111, 90=32223, 99=67391, 99.9=86975, 99.99=146687] [CLEANUP: Count=2, Max=23, Min=21, Avg=22, 50=21, 90=23, 99=23, 99.9=23, 99.99=23] [UPDATE: Count=755, Max=68351, Min=1002, Avg=8464.46, 50=4091, 90=16335, 99=60095, 99.9=68351, 99.99=68351] 
+2026-11-14 00:04:52:999 84 sec: 100000 operations; 276.7 current ops/sec; [READ: Count=1246, Max=91199, Min=1493, Avg=16618.43, 50=6319, 90=62367, 99=82431, 99.9=90111, 99.99=91199] [CLEANUP: Count=14, Max=2246655, Min=2, Avg=160412.14, 50=7, 90=59, 99=2246655, 99.9=2246655, 99.99=2246655] [UPDATE: Count=68, Max=74943, Min=1311, Avg=9658.87, 50=4999, 90=16751, 99=74943, 99.9=74943, 99.99=74943] 

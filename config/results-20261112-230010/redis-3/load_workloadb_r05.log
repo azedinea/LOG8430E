@@ -1,0 +1,12 @@
+ Container bench-redis-3-ycsb-run-26077b7212ec Creating 
+ Container bench-redis-3-ycsb-run-26077b7212ec Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloadb -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
+Command line: -db site.ycsb.db.RedisClient -s -P workloads/workloadb -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
+YCSB Client 0.18.0-SNAPSHOT
+
+Loading workload...
+Starting test.
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+2026-11-13 02:08:31:216 0 sec: 0 operations; est completion in 0 second 
+2026-11-13 02:08:41:082 9 sec: 54827 operations; 5483.8 current ops/sec; est completion in 9 second [INSERT: Count=54831, Max=69887, Min=662, Avg=2862.22, 50=1606, 90=4675, 99=17023, 99.9=60831, 99.99=64063] 
+2026-11-13 02:08:50:734 19 sec: 100000 operations; 4680.17 current ops/sec; [CLEANUP: Count=16, Max=662, Min=58, Avg=155.31, 50=104, 90=251, 99=662, 99.9=662, 99.99=662] [INSERT: Count=45169, Max=78335, Min=772, Avg=3406.84, 50=2077, 90=5467, 99=50687, 99.9=70015, 99.99=77887] 

@@ -46,7 +46,7 @@ for db in "${DATABASES[@]}"; do
     echo "################  $db - $n nodes  ################"
     stop_all
     assert_nothing_running
-    ./scripts/run-all.sh "$db" "$n" "$REPS" "$THREADS"
+    NO_CACHE=1 ./scripts/run-all.sh "$db" "$n" "$REPS" "$THREADS"
   done
 done
 

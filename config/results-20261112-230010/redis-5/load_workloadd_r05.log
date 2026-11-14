@@ -1,0 +1,15 @@
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
+ Container bench-redis-5-ycsb-run-16225a6e450d Creating 
+ Container bench-redis-5-ycsb-run-16225a6e450d Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
+Command line: -db site.ycsb.db.RedisClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
+YCSB Client 0.18.0-SNAPSHOT
+
+Loading workload...
+Starting test.
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+2026-11-13 03:14:23:097 0 sec: 0 operations; est completion in 0 second 
+2026-11-13 03:14:32:927 10 sec: 48143 operations; 4813.82 current ops/sec; est completion in 11 seconds [INSERT: Count=48153, Max=106815, Min=544, Avg=3250.84, 50=2405, 90=5539, 99=11087, 99.9=57215, 99.99=104575] 
+2026-11-13 03:14:42:923 19 sec: 85568 operations; 3744 current ops/sec; est completion in 4 second [INSERT: Count=37420, Max=83007, Min=892, Avg=4263.73, 50=2441, 90=6675, 99=56159, 99.9=69567, 99.99=80639] 
+2026-11-13 03:14:46:693 23 sec: 100000 operations; 3828.12 current ops/sec; [CLEANUP: Count=16, Max=8391, Min=68, Avg=793.56, 50=157, 90=1798, 99=8391, 99.9=8391, 99.99=8391] [INSERT: Count=14427, Max=47199, Min=456, Avg=4121.45, 50=3359, 90=7051, 99=11711, 99.9=45567, 99.99=46943] 
