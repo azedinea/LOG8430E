@@ -1,0 +1,27 @@
+mongo client connection created with mongodb://mongo1:27017,mongo2:27017,mongo3:27017/ycsb?replicaSet=rs0&w=majority&maxPoolSize=32
+[OVERALL], RunTime(ms), 106471
+[OVERALL], Throughput(ops/sec), 939.22288698331
+[TOTAL_GCS_G1_Young_Generation], Count, 144
+[TOTAL_GC_TIME_G1_Young_Generation], Time(ms), 131
+[TOTAL_GC_TIME_%_G1_Young_Generation], Time(%), 0.12303819819481361
+[TOTAL_GCS_G1_Old_Generation], Count, 0
+[TOTAL_GC_TIME_G1_Old_Generation], Time(ms), 0
+[TOTAL_GC_TIME_%_G1_Old_Generation], Time(%), 0.0
+[TOTAL_GCs], Count, 144
+[TOTAL_GC_TIME], Time(ms), 131
+[TOTAL_GC_TIME_%], Time(%), 0.12303819819481361
+[CLEANUP], Operations, 16
+[CLEANUP], AverageLatency(us), 471.6875
+[CLEANUP], MinLatency(us), 0
+[CLEANUP], MaxLatency(us), 7519
+[CLEANUP], 50thPercentileLatency(us), 2
+[CLEANUP], 95thPercentileLatency(us), 7519
+[CLEANUP], 99thPercentileLatency(us), 7519
+[INSERT], Operations, 100000
+[INSERT], AverageLatency(us), 16004.68933
+[INSERT], MinLatency(us), 1966
+[INSERT], MaxLatency(us), 248575
+[INSERT], 50thPercentileLatency(us), 5779
+[INSERT], 95thPercentileLatency(us), 71615
+[INSERT], 99thPercentileLatency(us), 83391
+[INSERT], Return=OK, 100000
