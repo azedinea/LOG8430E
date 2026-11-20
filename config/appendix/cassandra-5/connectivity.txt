@@ -1,0 +1,31 @@
+=== Connectivity check: cassandra, 5 nodes (2026-11-17T10:38:26-05:00) ===
+NAME               STATUS
+bench-cassandra1   Up 3 minutes (healthy)
+bench-cassandra2   Up 3 minutes (healthy)
+bench-cassandra3   Up 2 minutes (healthy)
+bench-cassandra4   Up About a minute (healthy)
+bench-cassandra5   Up 51 seconds (healthy)
+
+--- nodetool status
+Datacenter: dc1
+===============
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load       Tokens  Owns (effective)  Host ID                               Rack 
+UN  172.20.0.3  70.21 KiB  16      100.0%            5d77acb4-547b-48e4-aed9-29264e0e5cd2  rack1
+UN  172.20.0.6  30.43 KiB  16      100.0%            cde94a14-2ed4-442f-b538-f89146bead1b  rack1
+UN  172.20.0.4  70.23 KiB  16      100.0%            e74efbd8-150f-4a39-a4dd-67cfe878b33b  rack1
+UN  172.20.0.2  80.76 KiB  16      100.0%            bdeb7403-c454-4b72-b284-2dd64c303ec1  rack1
+UN  172.20.0.5  70.23 KiB  16      100.0%            b507e278-8747-4c47-adfb-b6ef703add65  rack1
+--- keyspace ycsb
+CREATE KEYSPACE ycsb WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': '5'}  AND durable_writes = true;
+--- write with CONSISTENCY ALL on cassandra1, read with CONSISTENCY ONE on every node
+Consistency level set to ALL.
+cassandra1:  ok
+cassandra2:  ok
+cassandra3:  ok
+cassandra4:  ok
+cassandra5:  ok
+Consistency level set to ALL.
+
+CHECK OK: cassandra cluster with 5 nodes is replicated and reachable

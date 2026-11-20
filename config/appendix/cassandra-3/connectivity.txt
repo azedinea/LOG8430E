@@ -1,0 +1,25 @@
+=== Connectivity check: cassandra, 3 nodes (2026-11-17T02:51:26-05:00) ===
+NAME               STATUS
+bench-cassandra1   Up 2 minutes (healthy)
+bench-cassandra2   Up About a minute (healthy)
+bench-cassandra3   Up 49 seconds (healthy)
+
+--- nodetool status
+Datacenter: dc1
+===============
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load       Tokens  Owns (effective)  Host ID                               Rack 
+UN  172.20.0.3  70.2 KiB   16      100.0%            90d40eeb-1516-40bd-8745-1f1cd9651fa8  rack1
+UN  172.20.0.4  30.42 KiB  16      100.0%            f26b0c34-0f5a-4dcd-be45-64bc31d8e4e6  rack1
+UN  172.20.0.2  80.75 KiB  16      100.0%            396cb49d-e4b9-4d9a-a96c-96b85e28e120  rack1
+--- keyspace ycsb
+CREATE KEYSPACE ycsb WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': '3'}  AND durable_writes = true;
+--- write with CONSISTENCY ALL on cassandra1, read with CONSISTENCY ONE on every node
+Consistency level set to ALL.
+cassandra1:  ok
+cassandra2:  ok
+cassandra3:  ok
+Consistency level set to ALL.
+
+CHECK OK: cassandra cluster with 3 nodes is replicated and reachable
