@@ -1,15 +1,11 @@
-WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
-WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
- Container bench-redis-5-ycsb-run-beef7bd55b33 Creating 
- Container bench-redis-5-ycsb-run-beef7bd55b33 Created 
-/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
+ Container bench-redis-5-ycsb-run-a03d2ef4d182 Creating 
+ Container bench-redis-5-ycsb-run-a03d2ef4d182 Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
 Command line: -db site.ycsb.db.RedisClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
 YCSB Client 0.18.0-SNAPSHOT
 
 Loading workload...
 Starting test.
 DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
-2026-11-13 03:16:19:385 0 sec: 0 operations; est completion in 0 second 
-2026-11-13 03:16:29:223 10 sec: 48362 operations; 4836.2 current ops/sec; est completion in 11 seconds [INSERT: Count=48370, Max=83263, Min=636, Avg=3232.61, 50=2431, 90=5379, 99=10727, 99.9=57919, 99.99=79359] 
-2026-11-13 03:16:39:223 20 sec: 83539 operations; 3517.7 current ops/sec; est completion in 4 second [INSERT: Count=35169, Max=81407, Min=735, Avg=4518.97, 50=2721, 90=6991, 99=57151, 99.9=69503, 99.99=81215] 
-2026-11-13 03:16:43:710 24 sec: 100000 operations; 3668.6 current ops/sec; [CLEANUP: Count=16, Max=2065, Min=48, Avg=218.75, 50=83, 90=215, 99=2065, 99.9=2065, 99.99=2065] [INSERT: Count=16461, Max=58431, Min=570, Avg=4364.64, 50=3569, 90=7495, 99=12655, 99.9=44671, 99.99=54751] 
+2026-11-16 23:46:31:372 0 sec: 0 operations; est completion in 0 second 
+2026-11-16 23:46:40:459 9 sec: 100000 operations; 10937.33 current ops/sec; [CLEANUP: Count=16, Max=493, Min=24, Avg=70.62, 50=40, 90=72, 99=493, 99.9=493, 99.99=493] [INSERT: Count=100000, Max=60159, Min=210, Avg=1142.86, 50=834, 90=1148, 99=4155, 99.9=56063, 99.99=59839] 

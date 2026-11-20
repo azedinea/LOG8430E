@@ -1,8 +1,8 @@
-=== Connectivity check: redis, 5 nodes (2026-11-12T21:49:33-05:00) ===
+=== Connectivity check: redis, 5 nodes (2026-11-16T18:37:31-05:00) ===
 NAME           STATUS
-bench-redis1   Up 12 seconds (healthy)
+bench-redis1   Up 11 seconds (healthy)
 bench-redis2   Up 6 seconds (healthy)
-bench-redis3   Up 7 seconds (healthy)
+bench-redis3   Up 6 seconds (healthy)
 bench-redis4   Up 6 seconds (healthy)
 bench-redis5   Up 6 seconds (healthy)
 
@@ -10,12 +10,12 @@ bench-redis5   Up 6 seconds (healthy)
 # Replication
 role:master
 connected_slaves:4
-slave0:ip=172.18.0.3,port=6379,state=online,offset=14,lag=1
-slave1:ip=172.18.0.4,port=6379,state=online,offset=14,lag=0
-slave2:ip=172.18.0.5,port=6379,state=online,offset=14,lag=1
-slave3:ip=172.18.0.6,port=6379,state=online,offset=14,lag=1
+slave0:ip=172.20.0.3,port=6379,state=online,offset=14,lag=2
+slave1:ip=172.20.0.4,port=6379,state=online,offset=14,lag=1
+slave2:ip=172.20.0.5,port=6379,state=online,offset=14,lag=1
+slave3:ip=172.20.0.6,port=6379,state=online,offset=14,lag=1
 master_failover_state:no-failover
-master_replid:a462e7d88c7fb725f15e6beb28e497e5adf4e471
+master_replid:64093eda5071a726f561662dbb74a1248f268fe8
 master_replid2:0000000000000000000000000000000000000000
 master_repl_offset:14
 second_repl_offset:-1

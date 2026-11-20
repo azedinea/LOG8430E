@@ -1,14 +1,11 @@
-WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
-WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
- Container bench-redis-5-ycsb-run-e69b3a505eef Creating 
- Container bench-redis-5-ycsb-run-e69b3a505eef Created 
-/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloada -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -t
+ Container bench-redis-5-ycsb-run-f9aabb25daa4 Creating 
+ Container bench-redis-5-ycsb-run-f9aabb25daa4 Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloada -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -t
 Command line: -db site.ycsb.db.RedisClient -s -P workloads/workloada -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -t
 YCSB Client 0.18.0-SNAPSHOT
 
 Loading workload...
 Starting test.
 DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
-2026-11-13 02:55:57:509 0 sec: 0 operations; est completion in 0 second 
-2026-11-13 02:56:07:291 10 sec: 83138 operations; 8312.97 current ops/sec; est completion in 3 second [READ: Count=41734, Max=120383, Min=96, Avg=1875.2, 50=1174, 90=3255, 99=11655, 99.9=54175, 99.99=119807] [UPDATE: Count=41579, Max=90175, Min=110, Avg=1867.68, 50=1174, 90=3247, 99=11591, 99.9=54111, 99.99=88319] 
-2026-11-13 02:56:09:416 12 sec: 100000 operations; 7938.79 current ops/sec; [READ: Count=8477, Max=57855, Min=122, Avg=1958.13, 50=1406, 90=3295, 99=9127, 99.9=38751, 99.99=57855] [CLEANUP: Count=16, Max=985, Min=95, Avg=229.94, 50=150, 90=398, 99=985, 99.9=985, 99.99=985] [UPDATE: Count=8210, Max=59647, Min=173, Avg=1878.92, 50=1408, 90=3173, 99=7939, 99.9=23055, 99.99=59647] 
+2026-11-16 23:39:44:012 0 sec: 0 operations; est completion in 0 second 
+2026-11-16 23:39:46:556 2 sec: 100000 operations; 38358.27 current ops/sec; [READ: Count=49905, Max=56223, Min=28, Avg=412.34, 50=336, 90=441, 99=768, 99.9=9359, 99.99=55807] [CLEANUP: Count=16, Max=436, Min=20, Avg=56.56, 50=33, 90=45, 99=436, 99.9=436, 99.99=436] [UPDATE: Count=50095, Max=56319, Min=63, Avg=401.26, 50=334, 90=438, 99=747, 99.9=9119, 99.99=54495] 

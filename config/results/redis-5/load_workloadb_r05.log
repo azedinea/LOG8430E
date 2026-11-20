@@ -1,16 +1,11 @@
-WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
-WARNING: Error parsing config file (/home/azedine/.docker/config.json): invalid character '#' looking for beginning of object key string
- Container bench-redis-5-ycsb-run-a76f59d68b10 Creating 
- Container bench-redis-5-ycsb-run-a76f59d68b10 Created 
-/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloadb -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
+ Container bench-redis-5-ycsb-run-43b5876330db Creating 
+ Container bench-redis-5-ycsb-run-43b5876330db Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloadb -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
 Command line: -db site.ycsb.db.RedisClient -s -P workloads/workloadb -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
 YCSB Client 0.18.0-SNAPSHOT
 
 Loading workload...
 Starting test.
+2026-11-16 23:41:02:562 0 sec: 0 operations; est completion in 0 second 
 DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
-2026-11-13 02:59:56:435 0 sec: 0 operations; est completion in 0 second 
-2026-11-13 03:00:06:279 10 sec: 41269 operations; 4126.49 current ops/sec; est completion in 15 seconds [INSERT: Count=41270, Max=92863, Min=767, Avg=3772.28, 50=2877, 90=6311, 99=14647, 99.9=57279, 99.99=82751] 
-2026-11-13 03:00:16:274 19 sec: 64679 operations; 2342.41 current ops/sec; est completion in 11 seconds [INSERT: Count=23409, Max=83839, Min=1088, Avg=6785.21, 50=3747, 90=10055, 99=61663, 99.9=76799, 99.99=81535] 
-2026-11-13 03:00:26:274 29 sec: 95123 operations; 3044.4 current ops/sec; est completion in 2 second [INSERT: Count=30447, Max=65663, Min=625, Avg=5272.77, 50=3999, 90=9775, 99=18511, 99.9=50303, 99.99=64927] 
-2026-11-13 03:00:27:707 31 sec: 100000 operations; 3400.98 current ops/sec; [CLEANUP: Count=16, Max=3117, Min=61, Avg=335.88, 50=111, 90=390, 99=3117, 99.9=3117, 99.99=3117] [INSERT: Count=4874, Max=50591, Min=424, Avg=4548.92, 50=3635, 90=7919, 99=14967, 99.9=47423, 99.99=50591] 
+2026-11-16 23:41:09:596 7 sec: 100000 operations; 14160.29 current ops/sec; [CLEANUP: Count=16, Max=577, Min=25, Avg=113.81, 50=41, 90=575, 99=577, 99.9=577, 99.99=577] [INSERT: Count=100000, Max=60319, Min=207, Avg=1115.48, 50=826, 90=1171, 99=5223, 99.9=55999, 99.99=60031] 

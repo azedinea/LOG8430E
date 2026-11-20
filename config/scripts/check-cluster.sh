@@ -44,17 +44,18 @@ case "$DB" in
     echo "$status"
     [ "$(grep -c '  PRIMARY  ' <<<"$status")" -eq 1 ] || fail "expected exactly one PRIMARY"
     [ "$(grep -c '  SECONDARY  ' <<<"$status")" -eq "$((N - 1))" ] || fail "expected $((N - 1)) SECONDARY members"
+    primary="$(grep '  PRIMARY  ' <<<"$status" | cut -d: -f1)"
 
     echo "--- insert on the primary with w=$N, read on every secondary"
-    dc exec -T mongo1 mongosh --quiet --eval \
+    dc exec -T "$primary" mongosh --quiet --eval \
       "db.getSiblingDB('tp2check').c.insertOne({_id: 1, ok: 'ok'}, {writeConcern: {w: $N, wtimeout: 10000}})"
-    for i in $(seq 2 "$N"); do
-      v="$(dc exec -T "mongo$i" mongosh --quiet --eval \
+    for node in $(grep '  SECONDARY  ' <<<"$status" | cut -d: -f1); do
+      v="$(dc exec -T "$node" mongosh --quiet --eval \
         "db.getMongo().setReadPref('secondary'); db.getSiblingDB('tp2check').c.findOne({_id: 1}).ok" | tr -d '\r')"
-      echo "mongo$i: findOne -> $v"
-      [ "$v" = ok ] || fail "mongo$i did not receive the replicated document"
+      echo "$node: findOne -> $v"
+      [ "$v" = ok ] || fail "$node did not receive the replicated document"
     done
-    dc exec -T mongo1 mongosh --quiet --eval "db.getSiblingDB('tp2check').dropDatabase()" >/dev/null
+    dc exec -T "$primary" mongosh --quiet --eval "db.getSiblingDB('tp2check').dropDatabase()" >/dev/null
     ;;
 
   cassandra)

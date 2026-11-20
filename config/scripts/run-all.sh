@@ -1,4 +1,4 @@
-#!//usr/bin/env bash
+#!/usr/bin/env bash
 # Complete YCSB campaign for ONE database and ONE cluster size, following the TP2 guide:
 #   1. start the replicated cluster (3 or 5 containers, one node each)
 #   2. check connectivity and replication (scripts/check-cluster.sh)
@@ -80,7 +80,7 @@ mkdir -p "$OUT"
   echo "workloads: $WORKLOADS  operationcount(E): $OPS_E"
   if [ "$DB" = mongodb ]; then echo "write concern: $MONGO_W"; fi
   if [ "$DB" = cassandra ]; then echo "consistency level: $CASS_CL  replication factor: $N"; fi
-} > "$OUT/environment.txt"
+} >> "$OUT/environment.txt"
 
 echo "### Step 1 - start the $N-node $DB cluster"
 dc build ${NO_CACHE:+--no-cache} ycsb
@@ -98,8 +98,10 @@ echo "### Step 3 - YCSB: delete -> load -> run -> delete, $REPS times per worklo
 ycsb() {  # ycsb <load|run> <workload> <rep> [extra args...]
   local phase="$1" wl="$2" rep="$3"; shift 3
   local name; name=$(printf '%s_workload%s_r%02d' "$phase" "$wl" "$rep")
+  local wlfile="workloads/workload${wl}"
+  if [ "$wl" = x ]; then wlfile="/config/workloadx"; fi
   local cmd=(docker compose -f "$COMPOSE" run --rm --no-deps -T ycsb "$phase" "$BINDING" -s
-             -P "workloads/workload${wl}" -P /config/common.properties
+             -P "$wlfile" -P /config/common.properties
              -threads "$THREADS" "${DBPROPS[@]}" "$@")
   printf "%q " "${cmd[@]}" >> "$OUT/commands.txt"; echo >> "$OUT/commands.txt"
   "${cmd[@]}" > "$OUT/${name}.txt" 2> "$OUT/${name}.log"
@@ -108,7 +110,7 @@ ycsb() {  # ycsb <load|run> <workload> <rep> [extra args...]
 for wl in $WORKLOADS; do
   extra=""
   if [ "$wl" = e ]; then extra="-p operationcount=${OPS_E}"; fi
-  for rep in $(seq 1 "$REPS"); do
+  for rep in ${REP_LIST:-$(seq 1 "$REPS")}; do
     echo "  $DB-$N  workload $(echo "$wl" | tr a-z A-Z)  repetition $rep/$REPS"
     reset
     ycsb load "$wl" "$rep"

@@ -67,6 +67,7 @@ services:
     image: ycsb-client:ae02b31f
     volumes:
       - ./ycsb/common.properties:/config/common.properties:ro
+      - ./ycsb/workloadx:/config/workloadx:ro
     cpus: "2"
     mem_limit: 2g
     depends_on:

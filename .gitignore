@@ -1,0 +1,17 @@
+# old test campaigns, kept locally only
+config/results/old_cassandra-3/
+config/results/old_cassandra-5/
+config/results/old_mongodb-5/
+config/results/old_redis-3_100k_firsttest/
+config/results/old_redis-3_1M/
+config/results/old_redis-5_1M/
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+# misc
+nohup.out
+__pycache__/
+*.pyc

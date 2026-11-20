@@ -1,0 +1,11 @@
+# Custom workload: e-commerce flash sale (50,000 active users/h, ~20 ops/session)
+# 12 views = read 60%, 4 cart/stock updates = 20%, 3 category listings = scan 15%, 1 order = insert 5%
+workload=site.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.60
+updateproportion=0.20
+scanproportion=0.15
+insertproportion=0.05
+requestdistribution=zipfian
+maxscanlength=20
+scanlengthdistribution=uniform

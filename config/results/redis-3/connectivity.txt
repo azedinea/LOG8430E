@@ -1,17 +1,17 @@
-=== Connectivity check: redis, 3 nodes (2026-11-12T21:00:52-05:00) ===
+=== Connectivity check: redis, 3 nodes (2026-11-16T18:15:10-05:00) ===
 NAME           STATUS
-bench-redis1   Up 12 seconds (healthy)
+bench-redis1   Up 11 seconds (healthy)
 bench-redis2   Up 5 seconds (healthy)
-bench-redis3   Up 6 seconds (healthy)
+bench-redis3   Up 5 seconds (healthy)
 
 --- INFO replication on the primary (redis1)
 # Replication
 role:master
 connected_slaves:2
-slave0:ip=172.18.0.3,port=6379,state=online,offset=14,lag=0
-slave1:ip=172.18.0.4,port=6379,state=online,offset=14,lag=0
+slave0:ip=172.20.0.3,port=6379,state=online,offset=14,lag=0
+slave1:ip=172.20.0.4,port=6379,state=online,offset=14,lag=0
 master_failover_state:no-failover
-master_replid:3a0f664f6fd8b74dfb5a136ae5669cb778bee387
+master_replid:6fb4f85358299436ede7db9d0d4cba68de642f35
 master_replid2:0000000000000000000000000000000000000000
 master_repl_offset:14
 second_repl_offset:-1

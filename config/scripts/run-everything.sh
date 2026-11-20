@@ -36,7 +36,7 @@ assert_nothing_running() {
 # Always leave the machine clean, even after a failure or Ctrl+C
 trap 'echo "Stopping all stacks..."; stop_all' EXIT
 
-if [ -d results ]; then
+if [ -d results ] && [ -z "${KEEP_RESULTS:-}" ]; then
   mv results "results-$(date +%Y%m%d-%H%M%S)"
 fi
 

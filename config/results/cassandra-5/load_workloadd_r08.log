@@ -1,6 +1,6 @@
- Container bench-cassandra-5-ycsb-run-f00859f08bdc Creating 
- Container bench-cassandra-5-ycsb-run-f00859f08bdc Created 
-/opt/java/openjdk/bin/java -cp /opt/ycsb/cassandra/cassandra-binding/conf:/opt/ycsb/cassandra/conf:/opt/ycsb/cassandra/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/cassandra/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/cassandra/lib/netty-transport-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/slf4j-api-1.7.25.jar:/opt/ycsb/cassandra/lib/netty-buffer-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/cassandra/lib/cassandra-driver-core-3.0.0.jar:/opt/ycsb/cassandra/lib/metrics-core-3.1.2.jar:/opt/ycsb/cassandra/lib/guava-16.0.1.jar:/opt/ycsb/cassandra/lib/cassandra-binding-0.18.0-SNAPSHOT.jar:/opt/ycsb/cassandra/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/cassandra/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/cassandra/lib/netty-common-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/netty-codec-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/netty-handler-4.0.33.Final.jar site.ycsb.Client -db site.ycsb.db.CassandraCQLClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM -load
+ Container bench-cassandra-5-ycsb-run-5da5140d54e5 Creating 
+ Container bench-cassandra-5-ycsb-run-5da5140d54e5 Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/cassandra/cassandra-binding/conf:/opt/ycsb/cassandra/conf:/opt/ycsb/cassandra/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/cassandra/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/cassandra/lib/guava-16.0.1.jar:/opt/ycsb/cassandra/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/cassandra/lib/netty-buffer-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/cassandra/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/cassandra/lib/cassandra-binding-0.18.0-SNAPSHOT.jar:/opt/ycsb/cassandra/lib/netty-handler-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/netty-common-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/netty-transport-4.0.33.Final.jar:/opt/ycsb/cassandra/lib/metrics-core-3.1.2.jar:/opt/ycsb/cassandra/lib/slf4j-api-1.7.25.jar:/opt/ycsb/cassandra/lib/cassandra-driver-core-3.0.0.jar:/opt/ycsb/cassandra/lib/netty-codec-4.0.33.Final.jar site.ycsb.Client -db site.ycsb.db.CassandraCQLClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM -load
 Command line: -db site.ycsb.db.CassandraCQLClient -s -P workloads/workloadd -P /config/common.properties -threads 16 -p hosts=cassandra1,cassandra2,cassandra3,cassandra4,cassandra5 -p port=9042 -p cassandra.keyspace=ycsb -p cassandra.readconsistencylevel=QUORUM -p cassandra.writeconsistencylevel=QUORUM -load
 YCSB Client 0.18.0-SNAPSHOT
 
@@ -9,20 +9,16 @@ Starting test.
 SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
-2026-11-14 22:19:39:299 0 sec: 0 operations; est completion in 0 second 
+2026-11-17 15:33:08:287 0 sec: 0 operations; est completion in 0 second 
 WARNING: An illegal reflective access operation has occurred
 WARNING: Illegal reflective access by io.netty.util.internal.PlatformDependent0 (file:/opt/ycsb/cassandra/lib/netty-common-4.0.33.Final.jar) to field java.nio.Buffer.address
 WARNING: Please consider reporting this to the maintainers of io.netty.util.internal.PlatformDependent0
 WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
 WARNING: All illegal access operations will be denied in a future release
-Nov 14, 2026 10:19:39 PM io.netty.util.internal.PlatformDependent <clinit>
+Nov 17, 2026 3:33:08 PM io.netty.util.internal.PlatformDependent <clinit>
 INFO: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
 DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
-2026-11-14 22:19:49:242 10 sec: 10219 operations; 1021.8 current ops/sec; est completion in 1 minute [INSERT: Count=10222, Max=244223, Min=1410, Avg=14012.51, 50=8439, 90=31407, 99=77695, 99.9=236287, 99.99=242047] 
-2026-11-14 22:19:59:254 20 sec: 21191 operations; 1096.87 current ops/sec; est completion in 1 minute [INSERT: Count=10980, Max=260607, Min=1052, Avg=14572.36, 50=7471, 90=34239, 99=103423, 99.9=202495, 99.99=240895] 
-2026-11-14 22:20:09:241 30 sec: 37056 operations; 1587.13 current ops/sec; est completion in 51 seconds [INSERT: Count=15855, Max=372991, Min=1045, Avg=10003.68, 50=5535, 90=20303, 99=58975, 99.9=283647, 99.99=368639] 
-2026-11-14 22:20:19:241 40 sec: 46836 operations; 978 current ops/sec; est completion in 46 seconds [INSERT: Count=9781, Max=256383, Min=889, Avg=16305.39, 50=7391, 90=39679, 99=123647, 99.9=239615, 99.99=256383] 
-2026-11-14 22:20:29:241 50 sec: 66787 operations; 1994.9 current ops/sec; est completion in 25 seconds [INSERT: Count=19949, Max=253439, Min=970, Avg=7981.38, 50=4735, 90=15015, 99=48031, 99.9=205823, 99.99=245759] 
-2026-11-14 22:20:39:248 60 sec: 80566 operations; 1377.9 current ops/sec; est completion in 15 seconds [INSERT: Count=13793, Max=250239, Min=1222, Avg=11586.73, 50=5727, 90=26767, 99=80319, 99.9=204671, 99.99=247551] 
-2026-11-14 22:20:49:241 70 sec: 100000 operations; 1943.59 current ops/sec; [CLEANUP: Count=15, Max=17, Min=3, Avg=6.4, 50=5, 90=8, 99=17, 99.9=17, 99.99=17] [INSERT: Count=19420, Max=220543, Min=1193, Avg=7546.53, 50=4923, 90=13615, 99=41439, 99.9=155135, 99.99=209407] 
-2026-11-14 22:20:51:288 72 sec: 100000 operations; 0 current ops/sec; [CLEANUP: Count=1, Max=2234367, Min=2232320, Avg=2233344, 50=2234367, 90=2234367, 99=2234367, 99.9=2234367, 99.99=2234367] [INSERT: Count=0, Max=0, Min=0, Avg=0, 50=0, 90=0, 99=0, 99.9=0, 99.99=0] 
+2026-11-17 15:33:18:250 10 sec: 12260 operations; 1225.88 current ops/sec; est completion in 1 minute [INSERT: Count=12262, Max=163839, Min=964, Avg=12305.95, 50=5891, 90=30959, 99=71359, 99.9=109567, 99.99=130431] 
+2026-11-17 15:33:29:087 20 sec: 41341 operations; 2683.49 current ops/sec; est completion in 30 seconds [INSERT: Count=29079, Max=94335, Min=595, Avg=5493.4, 50=2429, 90=11871, 99=49023, 99.9=66047, 99.99=88831] 
+2026-11-17 15:33:39:087 30 sec: 87597 operations; 4625.6 current ops/sec; est completion in 5 second [INSERT: Count=46265, Max=98431, Min=436, Avg=3453.19, 50=1430, 90=3961, 99=52959, 99.9=78847, 99.99=92159] 
+2026-11-17 15:33:43:330 35 sec: 100000 operations; 2923.86 current ops/sec; [CLEANUP: Count=16, Max=2213887, Min=2, Avg=138310, 50=4, 90=30, 99=2213887, 99.9=2213887, 99.99=2213887] [INSERT: Count=12394, Max=84415, Min=493, Avg=2174.25, 50=1307, 90=2231, 99=31711, 99.9=51199, 99.99=84223] 

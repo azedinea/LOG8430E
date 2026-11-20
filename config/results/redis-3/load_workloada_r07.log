@@ -1,12 +1,11 @@
- Container bench-redis-3-ycsb-run-1f32831be846 Creating 
- Container bench-redis-3-ycsb-run-1f32831be846 Created 
-/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloada -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
+ Container bench-redis-3-ycsb-run-8bfc3bd5deb0 Creating 
+ Container bench-redis-3-ycsb-run-8bfc3bd5deb0 Created 
+/opt/java/openjdk/bin/java -cp /opt/ycsb/redis/redis-binding/conf:/opt/ycsb/redis/conf:/opt/ycsb/redis/lib/jackson-mapper-asl-1.9.4.jar:/opt/ycsb/redis/lib/htrace-core4-4.1.0-incubating.jar:/opt/ycsb/redis/lib/core-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/commons-pool2-2.4.2.jar:/opt/ycsb/redis/lib/HdrHistogram-2.1.12.jar:/opt/ycsb/redis/lib/jackson-core-asl-1.9.4.jar:/opt/ycsb/redis/lib/redis-binding-0.18.0-SNAPSHOT.jar:/opt/ycsb/redis/lib/jedis-2.9.0.jar site.ycsb.Client -db site.ycsb.db.RedisClient -s -P workloads/workloada -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
 Command line: -db site.ycsb.db.RedisClient -s -P workloads/workloada -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -load
 YCSB Client 0.18.0-SNAPSHOT
 
 Loading workload...
 Starting test.
 DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
-2026-11-13 02:04:16:152 0 sec: 0 operations; est completion in 0 second 
-2026-11-13 02:04:25:976 10 sec: 53745 operations; 5374.5 current ops/sec; est completion in 9 second [INSERT: Count=53745, Max=85439, Min=459, Avg=2895.94, 50=1817, 90=4803, 99=11303, 99.9=62751, 99.99=83519] 
-2026-11-13 02:04:35:252 19 sec: 100000 operations; 4985.99 current ops/sec; [CLEANUP: Count=16, Max=998, Min=45, Avg=121.06, 50=58, 90=92, 99=998, 99.9=998, 99.99=998] [INSERT: Count=46255, Max=82751, Min=381, Avg=3214, 50=2153, 90=5183, 99=14167, 99.9=62719, 99.99=79999] 
+2026-11-16 23:16:38:537 0 sec: 0 operations; est completion in 0 second 
+2026-11-16 23:16:45:591 7 sec: 100000 operations; 14112.33 current ops/sec; [CLEANUP: Count=16, Max=452, Min=23, Avg=66.62, 50=35, 90=91, 99=452, 99.9=452, 99.99=452] [INSERT: Count=100000, Max=65183, Min=127, Avg=1114.85, 50=782, 90=1201, 99=4991, 99.9=56991, 99.99=62367] 

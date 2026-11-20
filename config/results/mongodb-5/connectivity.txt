@@ -1,10 +1,10 @@
-=== Connectivity check: mongodb, 5 nodes (2026-11-13T10:03:33-05:00) ===
+=== Connectivity check: mongodb, 5 nodes (2026-11-19T14:11:50-05:00) ===
 NAME           STATUS
-bench-mongo1   Up 27 seconds (healthy)
-bench-mongo2   Up 29 seconds (healthy)
-bench-mongo3   Up 28 seconds (healthy)
-bench-mongo4   Up 28 seconds (healthy)
-bench-mongo5   Up 28 seconds (healthy)
+bench-mongo1   Up 17 seconds (healthy)
+bench-mongo2   Up 17 seconds (healthy)
+bench-mongo3   Up 17 seconds (healthy)
+bench-mongo4   Up 17 seconds (healthy)
+bench-mongo5   Up 17 seconds (healthy)
 
 --- rs.status()
 mongo1:27017  PRIMARY  health=1
