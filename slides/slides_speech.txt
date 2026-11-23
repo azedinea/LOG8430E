@@ -1,0 +1,131 @@
+Slide 1 — Redis vs MongoDB vs Cassandra: Performance Comparison
+On the slide
+
+Evaluation of Redis, MongoDB, and Cassandra
+Deployments with 3 and 5 nodes
+YCSB workloads: A, B, C, D, and E
+Custom workload: X
+Main metric: average throughput in operations/second
+
+Suggested speaker notes “In this work, we compare Redis, MongoDB, and Cassandra under several workload profiles. For each database, we tested both a three-node and a five-node deployment. The presentation will examine throughput, latency, and the effect of adding nodes, keeping in mind that performance strongly depends on the workload.”
+
+Slide 2 — Experimental Methodology
+On the slide
+
+16 threads
+10 repetitions planned
+Operation count: 20,000 for workload E
+Environment: Docker running in WSL2
+Cassandra: QUORUM, replication factor 3 or 5
+MongoDB: write concern majority
+Separate loading and execution phases
+
+Suggested speaker notes “All tests were executed on the same WSL2 environment with 16 threads. The repository separates the data-loading phase from the workload execution phase. The performance comparisons presented here concern the execution results.
+The databases do not use identical consistency settings: Cassandra uses QUORUM, while MongoDB uses a majority write concern. Therefore, the throughput values must be interpreted within these configurations.”
+
+Slide 3 — Workload Profiles
+On the slide
+
+A: Read/write mix
+B: Read-heavy workload with updates
+C: Read-only workload
+D: Reads with inserts
+E: Scans with inserts
+X: Custom workload combining reads, updates, inserts, and scans
+
+Suggested speaker notes “The workloads represent different access patterns. One database may be fast for simple reads but slower for large scans or writes. Workload X was custom-designed and combines several operation types.
+This confirms that there is no universal performance winner: the result depends on the workload.”
+
+Slide 4 — Average Throughput by Workload
+On the slide — operations per second
+
+Workload	Cassandra 3	Cassandra 5	MongoDB 3	MongoDB 5	Redis 3	Redis 5
+A	4,262	3,431	1,212	966	36,452	38,002
+B	4,492	3,732	2,856	2,476	33,137	39,634
+C	4,803	3,683	4,227	3,995	40,829	48,028
+D	5,221	3,769	2,640	2,528	35,342	37,830
+E	817	818	1,159	1,066	865	929
+X	3,914	2,735	1,578	1,476	14,819	14,202
+
+Suggested speaker notes “Redis has the highest throughput for workloads A, B, C, D, and X. The difference is especially large for the workloads based primarily on simple operations.
+Workload E is an exception: MongoDB leads, with approximately 1,159 operations per second on three nodes and 1,066 on five nodes.
+These results demonstrate that database performance depends heavily on the workload.”
+
+Slide 5 — Read and Scan Latency
+On the slide — average latency in milliseconds
+
+Workload and operation	Cassandra 3	Cassandra 5	MongoDB 3	MongoDB 5	Redis 3	Redis 5
+C — Read	2.91	4.10	3.50	3.89	0.36	0.32
+E — Scan	17.80	17.74	8.58	10.05	17.99	16.32
+Suggested speaker notes “For read-only workload C, Redis records very low average read latency, around a few tenths of a millisecond.
+
+For workload E, MongoDB has substantially lower scan latency in these measurements, which is consistent with its higher throughput for that workload.
+Average latency summarizes typical performance, but the 95th and 99th percentiles are also important for understanding tail latency.”
+
+Slide 6 — Custom Workload X
+On the slide
+
+Redis: 14,819 ops/s with 3 nodes
+Redis: 14,202 ops/s with 5 nodes
+Cassandra: 3,914, then 2,735 ops/s
+MongoDB: 1,578, then 1,476 ops/s
+X combines reads, updates, inserts, and scans
+
+Suggested speaker notes “Our custom workload combines several operation types. Redis reaches approximately 14,800 operations per second with three nodes, several times the throughput of Cassandra and MongoDB.
+However, this result is specific to the definition of workload X. The proportions of reads, writes, updates, and scans directly affect the ranking.”
+
+Slide 7 — Effect of Increasing from 3 to 5 Nodes
+On the slide — throughput variation
+
+Workload	Cassandra	MongoDB	Redis
+A	-19.5%	-20.3%	+4.3%
+B	-16.9%	-13.3%	+19.6%
+C	-23.3%	-5.5%	+17.6%
+D	-27.8%	-4.2%	+7.0%
+E	+0.1%	-8.1%	+7.4%
+X	-30.1%	-6.4%	-4.2%
+
+Suggested speaker notes “Adding two nodes does not automatically improve throughput.
+Redis benefits from the additional nodes for workloads A through E, with especially visible gains for workloads B and C. MongoDB and Cassandra record throughput reductions across several workloads.
+Some differences are statistically significant, while others are not. Therefore, we cannot conclude that five nodes are universally better than three.”
+
+Slide 8 — Tail Latency and Performance Variability
+On the slide
+
+P95 and P99 latencies expose slow requests
+Cassandra can have significant P95/P99 latencies on update-heavy workloads
+MongoDB shows high tail latency for some update operations
+Redis generally shows lower P95 and P99 latencies
+The measured averages come from nine valid repetitions
+
+Suggested speaker notes “Throughput alone does not fully describe performance. Tail latency indicates how slow the least responsive requests can be.
+Redis generally maintains lower 95th and 99th percentile latencies in these measurements. Cassandra and MongoDB exhibit larger tail latency under some mixed or write-oriented workloads.
+It is important to present P95 and P99 values as indicators of variability rather than as isolated worst-case measurements.”
+
+Slide 9 — Interpretation and Experimental Limitations
+On the slide
+
+The workload profile changes the ranking
+The databases do not use identical consistency guarantees
+More nodes introduce additional coordination and replication overhead
+Results were collected across different dates
+Summary averages use nine valid repetitions, not ten
+One-node, CPU, memory, and network saturation effects were not tested
+
+Suggested speaker notes “These figures do not imply that one database is universally superior. The architectures and consistency guarantees differ, and a benchmark workload does not necessarily reproduce a production application.
+The summary reports averages calculated from nine valid repetitions. We also did not test CPU saturation, memory saturation, or network constraints independently.
+A more controlled comparison would randomize the execution order, use identical dates, and record additional environmental variables.”
+
+Slide 10 — Conclusions
+On the slide
+
+Redis: strongest throughput on workloads A, B, C, D, and X
+MongoDB: strongest throughput on workload E
+Cassandra: competitive on some workloads, but lower throughput in several five-node tests
+Adding nodes is beneficial only when it addresses a specific bottleneck
+The final choice depends on workload, consistency, persistence, and availability requirements
+
+Suggested speaker notes “The main conclusion is that database selection depends on the expected workload.
+Redis stands out for throughput on read and mixed-operation workloads. MongoDB performs better on workload E, which is dominated by scans. Cassandra shows a different trade-off and does not automatically benefit from additional nodes in these tests.
+The final choice should balance performance with consistency, persistence, fault tolerance, and the requirements of the application.”
+
