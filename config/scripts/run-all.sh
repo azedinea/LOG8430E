@@ -27,7 +27,7 @@ MONGO_W="${MONGO_W:-majority}"
 CASS_CL="${CASS_CL:-QUORUM}"
 
 COMPOSE="docker-compose-${DB}-${N}.yml"
-OUT="results/${DB}-${N}"
+OUT="${OUT_DIR:-results/${DB}-${N}}"
 [ -f "$COMPOSE" ] || { echo "missing $COMPOSE"; exit 1; }
 
 dc() { docker compose -f "$COMPOSE" "$@"; }

@@ -1,0 +1,118 @@
+### Step 1 - start the 5-node redis cluster
+#1 [internal] load local bake definitions
+#1 reading from stdin 528B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.06kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-11
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:11-jre
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context:
+#5 transferring context: 2B 0.0s done
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/maven:3.9-eclipse-temurin-11@sha256:7bb84a451705605a47d24eb844d4d9ab03e33e131a507db76aafe25db3907f64
+#6 resolve docker.io/library/maven:3.9-eclipse-temurin-11@sha256:7bb84a451705605a47d24eb844d4d9ab03e33e131a507db76aafe25db3907f64 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1 1/6] FROM docker.io/library/eclipse-temurin:11-jre@sha256:7db5776af2396377c8aae2aa124712da7b72a5b6b014c17d77ae37eb5276f37b
+#7 resolve docker.io/library/eclipse-temurin:11-jre@sha256:7db5776af2396377c8aae2aa124712da7b72a5b6b014c17d77ae37eb5276f37b 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 37B done
+#8 DONE 0.0s
+
+#9 [build 4/7] RUN git clone https://github.com/brianfrankcooper/YCSB.git .  && git checkout ae02b31fa7784b3892f121c06638aa0cd972fa06
+#9 CACHED
+
+#10 [stage-1 5/6] RUN chmod +x /usr/local/bin/ycsb
+#10 CACHED
+
+#11 [stage-1 3/6] COPY --from=build /opt/ycsb /opt/ycsb
+#11 CACHED
+
+#12 [build 6/7] RUN mvn -q -B -Dmaven.test.skip=true -Dcheckstyle.skip=true       -pl site.ycsb:redis-binding,site.ycsb:mongodb-binding,site.ycsb:cassandra-binding       -am clean package
+#12 CACHED
+
+#13 [stage-1 4/6] COPY ycsb-wrapper.sh /usr/local/bin/ycsb
+#13 CACHED
+
+#14 [build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends git  && rm -rf /var/lib/apt/lists/*
+#14 CACHED
+
+#15 [build 7/7] RUN mkdir -p /opt/ycsb/redis /opt/ycsb/mongodb /opt/ycsb/cassandra  && tar -xzf redis/target/ycsb-redis-binding-*.tar.gz         -C /opt/ycsb/redis     --strip-components=1  && tar -xzf mongodb/target/ycsb-mongodb-binding-*.tar.gz     -C /opt/ycsb/mongodb   --strip-components=1  && tar -xzf cassandra/target/ycsb-cassandra-binding-*.tar.gz -C /opt/ycsb/cassandra --strip-components=1  && cp -r workloads /opt/ycsb/workloads
+#15 CACHED
+
+#16 [stage-1 2/6] RUN apt-get update && apt-get install -y --no-install-recommends python3  && ln -sf /usr/bin/python3 /usr/bin/python  && rm -rf /var/lib/apt/lists/*
+#16 CACHED
+
+#17 [build 3/7] WORKDIR /src
+#17 CACHED
+
+#18 [build 5/7] RUN rm -f mongodb/src/main/java/site/ycsb/db/AsyncMongoDbClient.java           mongodb/src/test/java/site/ycsb/db/AsyncMongoDbClientTest.java && perl -0pi -e 's#\s*<dependency>\s*<groupId>com\.allanbank</groupId>.*?</dependency>##s; s#\s*<repositories>.*?</repositories>##s' mongodb/pom.xml&& ! grep -q allanbank mongodb/pom.xml
+#18 CACHED
+
+#19 [stage-1 6/6] WORKDIR /opt/ycsb
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:d25c74484e4a97a6eed8f06d2b637ea5754d73478281006cd26a020589b0598a done
+#20 exporting config sha256:167d4c4d484ecc9b0fe112480c3d9d3c8e65fd5ee112ee33daac9fab3189dce8 done
+#20 exporting attestation manifest sha256:3e8ab7fe8fcd628bb52cb22ea04b3a0a59ef1829254262e782f2745ea37acf3e 0.0s done
+#20 exporting manifest list sha256:5639bb6da01f708f7d6e4359144a38883eec16ee876135a7b32d15bfc2922562 done
+#20 naming to docker.io/library/ycsb-client:ae02b31f done
+#20 unpacking to docker.io/library/ycsb-client:ae02b31f done
+#20 DONE 0.1s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+### Step 2 - connectivity and replication check
+=== Connectivity check: redis, 5 nodes (2026-11-23T13:15:56-05:00) ===
+NAME           STATUS
+bench-redis1   Up 11 seconds (healthy)
+bench-redis2   Up 5 seconds (healthy)
+bench-redis3   Up 5 seconds (healthy)
+bench-redis4   Up 5 seconds (healthy)
+bench-redis5   Up 5 seconds (healthy)
+
+--- INFO replication on the primary (redis1)
+# Replication
+role:master
+connected_slaves:4
+slave0:ip=172.20.0.6,port=6379,state=online,offset=0,lag=0
+slave1:ip=172.20.0.3,port=6379,state=online,offset=0,lag=0
+slave2:ip=172.20.0.4,port=6379,state=online,offset=0,lag=0
+slave3:ip=172.20.0.5,port=6379,state=online,offset=0,lag=0
+master_failover_state:no-failover
+master_replid:790aac18625f4574da6b417bd012e5e47ce36257
+master_replid2:0000000000000000000000000000000000000000
+master_repl_offset:14
+second_repl_offset:-1
+repl_backlog_active:1
+repl_backlog_size:67108864
+repl_backlog_first_byte_offset:1
+repl_backlog_histlen:14
+--- write on redis1, read on every replica
+OK
+4
+redis2: GET tp2:check -> ok
+redis3: GET tp2:check -> ok
+redis4: GET tp2:check -> ok
+redis5: GET tp2:check -> ok
+
+CHECK OK: redis cluster with 5 nodes is replicated and reachable
+### Step 3 - YCSB: delete -> load -> run -> delete, 10 times per workload
+  redis-5  workload A  repetition 4/10
+  redis-5  workload B  repetition 4/10
+  redis-5  workload D  repetition 4/10
+  redis-5  workload X  repetition 4/10
+Done: results_rerun2/redis-5

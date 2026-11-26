@@ -1,0 +1,28 @@
+=== Connectivity check: redis, 3 nodes (2026-11-23T13:29:01-05:00) ===
+NAME           STATUS
+bench-redis1   Up 11 seconds (healthy)
+bench-redis2   Up 5 seconds (healthy)
+bench-redis3   Up 5 seconds (healthy)
+
+--- INFO replication on the primary (redis1)
+# Replication
+role:master
+connected_slaves:2
+slave0:ip=172.20.0.3,port=6379,state=online,offset=0,lag=1
+slave1:ip=172.20.0.4,port=6379,state=online,offset=0,lag=1
+master_failover_state:no-failover
+master_replid:9d7524c024334e7e503d58302e214207bd4c0992
+master_replid2:0000000000000000000000000000000000000000
+master_repl_offset:14
+second_repl_offset:-1
+repl_backlog_active:1
+repl_backlog_size:67108864
+repl_backlog_first_byte_offset:1
+repl_backlog_histlen:14
+--- write on redis1, read on every replica
+OK
+2
+redis2: GET tp2:check -> ok
+redis3: GET tp2:check -> ok
+
+CHECK OK: redis cluster with 3 nodes is replicated and reachable

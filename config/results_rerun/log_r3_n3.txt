@@ -1,0 +1,269 @@
++ set -euo pipefail
++ DB=redis
++ N=3
++ REPS=10
++ THREADS=16
++ WORKLOADS='c e'
++ OPS_E=20000
++ MONGO_W=majority
++ CASS_CL=QUORUM
++ COMPOSE=docker-compose-redis-3.yml
++ OUT=results_rerun/redis-3
++ '[' -f docker-compose-redis-3.yml ']'
++ case "$DB" in
++ BINDING=redis
+++ nodes redis
+++ local prefix=redis 'sep= ' out=
++++ seq 1 3
+++ for i in $(seq 1 "$N")
+++ out+=redis1
+++ for i in $(seq 1 "$N")
+++ out+=' redis2'
+++ for i in $(seq 1 "$N")
+++ out+=' redis3'
+++ echo 'redis1 redis2 redis3'
++ NODES='redis1 redis2 redis3'
++ DBPROPS=(-p redis.host=redis1 -p redis.port=6379)
++ mkdir -p results_rerun/redis-3
+++ date -Iseconds
++ echo 'date: 2026-11-23T12:33:49-05:00'
+++ uname -a
++ echo 'host: Linux DESKTOP-MS85V0N 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++ docker version --format 'docker: {{.Server.Version}}'
++ docker compose version
++ echo 'database: redis  nodes: 3  threads: 16  repetitions: 10'
++ echo 'workloads: c e  operationcount(E): 20000'
++ '[' redis = mongodb ']'
++ '[' redis = cassandra ']'
++ echo '### Step 1 - start the 3-node redis cluster'
+### Step 1 - start the 3-node redis cluster
++ dc build ycsb
++ docker compose -f docker-compose-redis-3.yml build ycsb
+ Image ycsb-client:ae02b31f Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 528B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.06kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:11-jre
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-11
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [build 1/7] FROM docker.io/library/maven:3.9-eclipse-temurin-11@sha256:7bb84a451705605a47d24eb844d4d9ab03e33e131a507db76aafe25db3907f64
+#7 resolve docker.io/library/maven:3.9-eclipse-temurin-11@sha256:7bb84a451705605a47d24eb844d4d9ab03e33e131a507db76aafe25db3907f64 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-1 1/6] FROM docker.io/library/eclipse-temurin:11-jre@sha256:7db5776af2396377c8aae2aa124712da7b72a5b6b014c17d77ae37eb5276f37b
+#8 resolve docker.io/library/eclipse-temurin:11-jre@sha256:7db5776af2396377c8aae2aa124712da7b72a5b6b014c17d77ae37eb5276f37b 0.0s done
+#8 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 37B done
+#6 DONE 0.0s
+
+#9 [build 3/7] WORKDIR /src
+#9 CACHED
+
+#10 [build 4/7] RUN git clone https://github.com/brianfrankcooper/YCSB.git .  && git checkout ae02b31fa7784b3892f121c06638aa0cd972fa06
+#10 CACHED
+
+#11 [build 6/7] RUN mvn -q -B -Dmaven.test.skip=true -Dcheckstyle.skip=true       -pl site.ycsb:redis-binding,site.ycsb:mongodb-binding,site.ycsb:cassandra-binding       -am clean package
+#11 CACHED
+
+#12 [stage-1 3/6] COPY --from=build /opt/ycsb /opt/ycsb
+#12 CACHED
+
+#13 [stage-1 5/6] RUN chmod +x /usr/local/bin/ycsb
+#13 CACHED
+
+#14 [build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends git  && rm -rf /var/lib/apt/lists/*
+#14 CACHED
+
+#15 [build 7/7] RUN mkdir -p /opt/ycsb/redis /opt/ycsb/mongodb /opt/ycsb/cassandra  && tar -xzf redis/target/ycsb-redis-binding-*.tar.gz         -C /opt/ycsb/redis     --strip-components=1  && tar -xzf mongodb/target/ycsb-mongodb-binding-*.tar.gz     -C /opt/ycsb/mongodb   --strip-components=1  && tar -xzf cassandra/target/ycsb-cassandra-binding-*.tar.gz -C /opt/ycsb/cassandra --strip-components=1  && cp -r workloads /opt/ycsb/workloads
+#15 CACHED
+
+#16 [stage-1 2/6] RUN apt-get update && apt-get install -y --no-install-recommends python3  && ln -sf /usr/bin/python3 /usr/bin/python  && rm -rf /var/lib/apt/lists/*
+#16 CACHED
+
+#17 [build 5/7] RUN rm -f mongodb/src/main/java/site/ycsb/db/AsyncMongoDbClient.java           mongodb/src/test/java/site/ycsb/db/AsyncMongoDbClientTest.java && perl -0pi -e 's#\s*<dependency>\s*<groupId>com\.allanbank</groupId>.*?</dependency>##s; s#\s*<repositories>.*?</repositories>##s' mongodb/pom.xml&& ! grep -q allanbank mongodb/pom.xml
+#17 CACHED
+
+#18 [stage-1 4/6] COPY ycsb-wrapper.sh /usr/local/bin/ycsb
+#18 CACHED
+
+#19 [stage-1 6/6] WORKDIR /opt/ycsb
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:2b897c469ed7c16c3b1810543c6ce1cf878730bc9e9fc9191111d0f98215334c done
+#20 exporting config sha256:471db90d50020bb4e68d8b1396c93532958fba08e8c82670a2e2204cc9bf7235 done
+#20 exporting attestation manifest sha256:092cd0515793b0a40bc3ce91ee5f4fbde0d25d7e1edf7ca855c55af1038d86cd 0.0s done
+#20 exporting manifest list sha256:3590bfacdd249969ad3b0e27338eed8c49f32a0508aa41bca588b0b418b317f3 0.0s done
+#20 naming to docker.io/library/ycsb-client:ae02b31f done
+#20 unpacking to docker.io/library/ycsb-client:ae02b31f done
+#20 DONE 0.1s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image ycsb-client:ae02b31f Built 
++ dc up -d --wait --wait-timeout 900 redis1 redis2 redis3
++ docker compose -f docker-compose-redis-3.yml up -d --wait --wait-timeout 900 redis1 redis2 redis3
+ Network bench-redis-3_bench Creating 
+ Network bench-redis-3_bench Created 
+ Container bench-redis1 Creating 
+ Container bench-redis1 Created 
+ Container bench-redis2 Creating 
+ Container bench-redis3 Creating 
+ Container bench-redis3 Created 
+ Container bench-redis2 Created 
+ Container bench-redis1 Starting 
+ Container bench-redis1 Started 
+ Container bench-redis1 Waiting 
+ Container bench-redis1 Waiting 
+ Container bench-redis1 Healthy 
+ Container bench-redis3 Starting 
+ Container bench-redis1 Healthy 
+ Container bench-redis2 Starting 
+ Container bench-redis3 Started 
+ Container bench-redis2 Started 
+ Container bench-redis1 Waiting 
+ Container bench-redis2 Waiting 
+ Container bench-redis3 Waiting 
+ Container bench-redis1 Healthy 
+ Container bench-redis3 Healthy 
+ Container bench-redis2 Healthy 
++ case "$DB" in
++ echo '### Step 2 - connectivity and replication check'
+### Step 2 - connectivity and replication check
++ ./scripts/check-cluster.sh redis 3
++ tee results_rerun/redis-3/connectivity.txt
+=== Connectivity check: redis, 3 nodes (2026-11-23T12:34:02-05:00) ===
+NAME           STATUS
+bench-redis1   Up 11 seconds (healthy)
+bench-redis2   Up 5 seconds (healthy)
+bench-redis3   Up 5 seconds (healthy)
+
+--- INFO replication on the primary (redis1)
+# Replication
+role:master
+connected_slaves:2
+slave0:ip=172.20.0.3,port=6379,state=online,offset=0,lag=1
+slave1:ip=172.20.0.4,port=6379,state=online,offset=0,lag=1
+master_failover_state:no-failover
+master_replid:8baafdd8ea1d7b31efd4e94155d9de1b36892874
+master_replid2:0000000000000000000000000000000000000000
+master_repl_offset:14
+second_repl_offset:-1
+repl_backlog_active:1
+repl_backlog_size:67108864
+repl_backlog_first_byte_offset:1
+repl_backlog_histlen:14
+--- write on redis1, read on every replica
+OK
+2
+redis2: GET tp2:check -> ok
+redis3: GET tp2:check -> ok
+
+CHECK OK: redis cluster with 3 nodes is replicated and reachable
++ echo '### Step 3 - YCSB: delete -> load -> run -> delete, 10 times per workload'
+### Step 3 - YCSB: delete -> load -> run -> delete, 10 times per workload
++ for wl in $WORKLOADS
++ extra=
++ '[' c = e ']'
++ for rep in ${REP_LIST:-$(seq 1 "$REPS")}
+++ echo c
+++ tr a-z A-Z
++ echo '  redis-3  workload C  repetition 3/10'
+  redis-3  workload C  repetition 3/10
++ reset
++ printf 'FLUSHALL\nWAIT %d 10000\n' 2
++ dc exec -T redis1 redis-cli
++ docker compose -f docker-compose-redis-3.yml exec -T redis1 redis-cli
++ ycsb load c 3
++ local phase=load wl=c rep=3
++ shift 3
++ local name
+++ printf %s_workload%s_r%02d load c 3
++ name=load_workloadc_r03
++ local wlfile=workloads/workloadc
++ '[' c = x ']'
++ cmd=('docker' 'compose' '-f' 'docker-compose-redis-3.yml' 'run' '--rm' '--no-deps' '-T' 'ycsb' 'load' 'redis' '-s' '-P' 'workloads/workloadc' '-P' '/config/common.properties' '-threads' '16' '-p' 'redis.host=redis1' '-p' 'redis.port=6379')
++ local cmd
++ printf '%q ' docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
++ echo
++ docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
++ ycsb run c 3
++ local phase=run wl=c rep=3
++ shift 3
++ local name
+++ printf %s_workload%s_r%02d run c 3
++ name=run_workloadc_r03
++ local wlfile=workloads/workloadc
++ '[' c = x ']'
++ cmd=('docker' 'compose' '-f' 'docker-compose-redis-3.yml' 'run' '--rm' '--no-deps' '-T' 'ycsb' 'run' 'redis' '-s' '-P' 'workloads/workloadc' '-P' '/config/common.properties' '-threads' '16' '-p' 'redis.host=redis1' '-p' 'redis.port=6379')
++ local cmd
++ printf '%q ' docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
++ echo
++ docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
++ reset
++ printf 'FLUSHALL\nWAIT %d 10000\n' 2
++ dc exec -T redis1 redis-cli
++ docker compose -f docker-compose-redis-3.yml exec -T redis1 redis-cli
++ for wl in $WORKLOADS
++ extra=
++ '[' e = e ']'
++ extra='-p operationcount=20000'
++ for rep in ${REP_LIST:-$(seq 1 "$REPS")}
+++ echo e
+++ tr a-z A-Z
++ echo '  redis-3  workload E  repetition 3/10'
+  redis-3  workload E  repetition 3/10
++ reset
++ printf 'FLUSHALL\nWAIT %d 10000\n' 2
++ dc exec -T redis1 redis-cli
++ docker compose -f docker-compose-redis-3.yml exec -T redis1 redis-cli
++ ycsb load e 3
++ local phase=load wl=e rep=3
++ shift 3
++ local name
+++ printf %s_workload%s_r%02d load e 3
++ name=load_workloade_r03
++ local wlfile=workloads/workloade
++ '[' e = x ']'
++ cmd=('docker' 'compose' '-f' 'docker-compose-redis-3.yml' 'run' '--rm' '--no-deps' '-T' 'ycsb' 'load' 'redis' '-s' '-P' 'workloads/workloade' '-P' '/config/common.properties' '-threads' '16' '-p' 'redis.host=redis1' '-p' 'redis.port=6379')
++ local cmd
++ printf '%q ' docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
++ echo
++ docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379
++ ycsb run e 3 -p operationcount=20000
++ local phase=run wl=e rep=3
++ shift 3
++ local name
+++ printf %s_workload%s_r%02d run e 3
++ name=run_workloade_r03
++ local wlfile=workloads/workloade
++ '[' e = x ']'
++ cmd=('docker' 'compose' '-f' 'docker-compose-redis-3.yml' 'run' '--rm' '--no-deps' '-T' 'ycsb' 'run' 'redis' '-s' '-P' 'workloads/workloade' '-P' '/config/common.properties' '-threads' '16' '-p' 'redis.host=redis1' '-p' 'redis.port=6379' '-p' 'operationcount=20000')
++ local cmd
++ printf '%q ' docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000
++ echo
++ docker compose -f docker-compose-redis-3.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000
++ reset
++ printf 'FLUSHALL\nWAIT %d 10000\n' 2
++ dc exec -T redis1 redis-cli
++ docker compose -f docker-compose-redis-3.yml exec -T redis1 redis-cli
++ echo 'Done: results_rerun/redis-3'
+Done: results_rerun/redis-3

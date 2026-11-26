@@ -15,3 +15,5 @@ config/results/old_redis-5_1M/
 nohup.out
 __pycache__/
 *.pyc
+config/results_backup_20261123/
+config/results/old_redis_sequential/

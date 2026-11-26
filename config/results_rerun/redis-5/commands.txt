@@ -1,0 +1,40 @@
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloadc -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb load redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 
+docker compose -f docker-compose-redis-5.yml run --rm --no-deps -T ycsb run redis -s -P workloads/workloade -P /config/common.properties -threads 16 -p redis.host=redis1 -p redis.port=6379 -p operationcount=20000 

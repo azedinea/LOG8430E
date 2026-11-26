@@ -92,10 +92,7 @@ long = run.melt(
 ).dropna(subset=["value"])
 keys = ["db", "n", "wl", "op", "metric"]
 summary = (
-    long[long.rep != 1]
-    .groupby(keys)["value"]
-    .agg(k="count", mean="mean", sd="std")
-    .reset_index()
+    long.groupby(keys)["value"].agg(k="count", mean="mean", sd="std").reset_index()
 )
 summary["ci95"] = stats.t.ppf(0.975, summary.k - 1) * summary.sd / np.sqrt(summary.k)
 summary.to_csv(OUT / "summary.csv", index=False)

@@ -1,0 +1,22 @@
+phases: <StringArray>
+['load', 'run']
+Length: 2, dtype: str
+       db wl  n3  n5      mean3      mean5  delta_pct      p  p<0.05  p<0.0083
+cassandra  a   9   9  4262.3035  3430.8082   -19.5081 0.0195    True     False
+cassandra  b   9   9  4491.9581  3732.4528   -16.9081 0.0291    True     False
+cassandra  c   9   9  4802.5333  3682.5276   -23.3211 0.0026    True      True
+cassandra  d   9   9  5220.6890  3768.5072   -27.8159 0.0004    True      True
+cassandra  e   9   9   816.9130   818.0262     0.1363 0.9720   False     False
+cassandra  x   9   9  3913.5984  2734.5099   -30.1280 0.0000    True      True
+  mongodb  a   9   9  1212.1243   965.5952   -20.3386 0.0002    True      True
+  mongodb  b   9   9  2856.2458  2475.6741   -13.3242 0.0000    True      True
+  mongodb  c   9   9  4227.1592  3995.1875    -5.4876 0.0564   False     False
+  mongodb  d   9   9  2640.1127  2528.2229    -4.2381 0.2837   False     False
+  mongodb  e   9   9  1159.1703  1065.5449    -8.0769 0.0110    True     False
+  mongodb  x   9   9  1577.8282  1476.4136    -6.4275 0.0522   False     False
+    redis  a   9   9 36451.7879 38002.0314     4.2529 0.0709   False     False
+    redis  b   9   9 33136.8727 39633.7241    19.6061 0.0272    True     False
+    redis  c   9   9 40828.8433 48027.5191    17.6313 0.0099    True     False
+    redis  d   9   9 35342.1884 37829.5815     7.0380 0.1810   False     False
+    redis  e   9   9   864.8089   928.6961     7.3874 0.0001    True      True
+    redis  x   9   9 14818.9864 14202.4167    -4.1607 0.4600   False     False
